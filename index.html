@@ -10,15 +10,15 @@
     <style>
         :root {
             --bg-main: #ffffff;
-            --bg-mint: #eef7f1;
-            --bg-mint-soft: #f6fbf8;
-            --primary-green: #166534;
-            --emerald: #10b981;
-            --dark-green: #0b331c;
+            --bg-tint: #f3f0ff;
+            --bg-tint-soft: #f9f8ff;
+            --primary-color: #4f46e5;
+            --accent-color: #ec4899;
+            --dark-color: #1e1b4b;
             --text-dark: #0f172a;
             --text-muted: #475569;
             --border-light: #e2e8f0;
-            --shadow-card: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+            --shadow-card: 0 20px 40px -15px rgba(79, 70, 229, 0.1);
         }
 
         * {
@@ -43,7 +43,7 @@
             left: 0;
             height: 3.5px;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary-green), var(--emerald), #34d399);
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), #8b5cf6);
             z-index: 3000;
             transition: width 0.1s ease-out;
         }
@@ -67,7 +67,7 @@
         }
 
         header.scrolled {
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.1);
         }
 
         .nav-wrap {
@@ -91,7 +91,7 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-green), var(--emerald));
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: #fff;
             font-family: 'Playfair Display', serif;
             display: flex;
@@ -106,7 +106,7 @@
         }
 
         .logo span {
-            color: var(--primary-green);
+            color: var(--primary-color);
         }
 
         .nav-links {
@@ -132,12 +132,12 @@
             left: 0;
             width: 0%;
             height: 2px;
-            background: var(--primary-green);
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
             transition: width 0.3s ease;
         }
 
         .nav-links a:hover {
-            color: var(--primary-green);
+            color: var(--primary-color);
         }
 
         .nav-links a:hover::after {
@@ -152,30 +152,30 @@
 
         .nav-cta {
             padding: 10px 22px;
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-color), #6366f1);
             color: #fff;
             border-radius: 50px;
             text-decoration: none;
             font-size: 13.5px;
             font-weight: 700;
             transition: all 0.25s ease;
-            box-shadow: 0 6px 18px rgba(22, 101, 52, 0.22);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
         }
 
         .nav-cta:hover {
-            background: var(--dark-green);
+            background: var(--dark-color);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(22, 101, 52, 0.3);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
         }
 
         .mobile-toggle {
             display: none;
-            background: var(--bg-mint);
+            background: var(--bg-tint);
             border: none;
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            color: var(--primary-green);
+            color: var(--primary-color);
             font-size: 18px;
             cursor: pointer;
         }
@@ -183,34 +183,33 @@
         /* ================= HERO SECTION ================= */
         .hero {
             position: relative;
-            background: linear-gradient(135deg, #ffffff 45%, var(--bg-mint) 100%);
+            background: linear-gradient(135deg, #ffffff 42%, var(--bg-tint) 100%);
             padding: 72px 0 85px;
             border-bottom: 1px solid var(--border-light);
             overflow: hidden;
         }
 
-        /* Animated Floating Ambient Orbs */
         .ambient-orb {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
+            filter: blur(85px);
             z-index: 0;
             pointer-events: none;
             animation: floatOrb 9s ease-in-out infinite alternate;
         }
 
         .orb-1 {
-            width: 340px;
-            height: 340px;
-            background: rgba(16, 185, 129, 0.14);
+            width: 360px;
+            height: 360px;
+            background: rgba(236, 72, 153, 0.14);
             top: -80px;
             right: 10%;
         }
 
         .orb-2 {
-            width: 280px;
-            height: 280px;
-            background: rgba(22, 101, 52, 0.1);
+            width: 300px;
+            height: 300px;
+            background: rgba(79, 70, 229, 0.14);
             bottom: -60px;
             left: 5%;
             animation-delay: 3s;
@@ -230,7 +229,6 @@
             align-items: center;
         }
 
-        /* Staggered Entrance Animations */
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(24px); }
             to { opacity: 1; transform: translateY(0); }
@@ -249,10 +247,10 @@
             font-size: 11.5px;
             font-weight: 800;
             letter-spacing: 1.8px;
-            color: var(--primary-green);
+            color: var(--primary-color);
             text-transform: uppercase;
             margin-bottom: 14px;
-            background: #dcfce7;
+            background: #ede9fe;
             padding: 6px 14px;
             border-radius: 50px;
         }
@@ -261,14 +259,14 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--emerald);
+            background: var(--accent-color);
             animation: pulseRing 1.8s infinite;
         }
 
         @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
         }
 
         .hero h1 {
@@ -283,13 +281,17 @@
         .typing-role {
             font-size: 20px;
             font-weight: 700;
-            color: var(--primary-green);
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 14px;
             min-height: 32px;
         }
 
         .cursor {
             display: inline-block;
+            color: var(--accent-color);
+            -webkit-text-fill-color: var(--accent-color);
             animation: blink 0.8s infinite;
         }
 
@@ -318,7 +320,7 @@
             font-size: 11.5px;
             font-weight: 700;
             line-height: 1.3;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.82);
             padding: 10px 12px;
             border-radius: 14px;
             border: 1px solid var(--border-light);
@@ -327,15 +329,15 @@
 
         .pillar:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(22, 101, 52, 0.08);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
         }
 
         .pillar i {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: var(--bg-mint);
-            color: var(--primary-green);
+            background: var(--bg-tint);
+            color: var(--primary-color);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -348,20 +350,20 @@
             flex-wrap: wrap;
         }
 
-        .btn-green {
+        .btn-primary {
             padding: 14px 28px;
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-color), #6366f1);
             color: #fff;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             font-size: 14px;
             transition: all 0.25s ease;
-            box-shadow: 0 10px 22px rgba(22, 101, 52, 0.22);
+            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
         }
 
-        .btn-green:hover {
-            background: var(--dark-green);
+        .btn-primary:hover {
+            background: var(--dark-color);
             transform: translateY(-3px);
         }
 
@@ -378,8 +380,8 @@
         }
 
         .btn-outline:hover {
-            border-color: var(--primary-green);
-            color: var(--primary-green);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
             transform: translateY(-3px);
         }
 
@@ -399,7 +401,7 @@
             transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease;
             background-size: cover;
             background-position: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 15px 35px rgba(30, 27, 75, 0.14);
         }
 
         .acc-card.active {
@@ -409,7 +411,7 @@
         .acc-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(11, 51, 28, 0.92) 0%, rgba(11, 51, 28, 0.25) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(30, 27, 75, 0.94) 0%, rgba(30, 27, 75, 0.25) 60%, transparent 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -429,7 +431,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #86efac;
+            color: #f9a8d4;
             font-weight: 700;
         }
 
@@ -446,8 +448,8 @@
 
         /* ================= INFINITE TECH MARQUEE STRIP ================= */
         .marquee-strip {
-            background: var(--dark-green);
-            color: #d1fae5;
+            background: var(--dark-color);
+            color: #e0e7ff;
             padding: 14px 0;
             overflow: hidden;
             white-space: nowrap;
@@ -471,7 +473,7 @@
         }
 
         .marquee-track i {
-            color: var(--emerald);
+            color: #f472b6;
             margin-right: 8px;
         }
 
@@ -509,7 +511,7 @@
         .sec-label {
             font-size: 12px;
             font-weight: 800;
-            color: var(--primary-green);
+            color: var(--accent-color);
             letter-spacing: 1.8px;
             text-transform: uppercase;
             margin-bottom: 8px;
@@ -542,9 +544,9 @@
         }
 
         .tab-btn.active, .tab-btn:hover {
-            background: var(--primary-green);
+            background: var(--primary-color);
             color: #fff;
-            border-color: var(--primary-green);
+            border-color: var(--primary-color);
             transform: translateY(-2px);
         }
 
@@ -569,14 +571,14 @@
 
         .proj-card:hover {
             transform: translateY(-10px);
-            border-color: var(--primary-green);
-            box-shadow: 0 28px 50px -15px rgba(22, 101, 52, 0.16);
+            border-color: var(--primary-color);
+            box-shadow: 0 28px 50px -15px rgba(79, 70, 229, 0.18);
         }
 
         .proj-preview {
             height: 210px;
             padding: 18px 18px 0;
-            background: linear-gradient(135deg, #dcfce7 0%, #eef7f1 100%);
+            background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
             position: relative;
             overflow: hidden;
         }
@@ -585,7 +587,7 @@
             background: #fff;
             height: 100%;
             border-radius: 14px 14px 0 0;
-            border: 1px solid rgba(22, 101, 52, 0.15);
+            border: 1px solid rgba(79, 70, 229, 0.15);
             border-bottom: none;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
             padding: 12px 14px;
@@ -614,11 +616,11 @@
 
         .browser-dots span:first-child { background: #fca5a5; }
         .browser-dots span:nth-child(2) { background: #fde047; }
-        .browser-dots span:nth-child(3) { background: #86efac; }
+        .browser-dots span:nth-child(3) { background: #c4b5fd; }
 
         .mockup-ui {
             flex: 1;
-            background: var(--bg-mint-soft);
+            background: var(--bg-tint-soft);
             border-radius: 10px;
             padding: 14px;
             display: flex;
@@ -640,8 +642,8 @@
         }
 
         .mockup-pill {
-            background: #dcfce7;
-            color: var(--primary-green);
+            background: #ede9fe;
+            color: var(--primary-color);
             padding: 2px 8px;
             border-radius: 50px;
             font-size: 10px;
@@ -656,7 +658,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: var(--primary-green);
+            color: var(--accent-color);
             margin-bottom: 6px;
             display: inline-block;
         }
@@ -688,7 +690,7 @@
         .tech-chips span {
             font-size: 11.5px;
             font-weight: 700;
-            background: var(--bg-mint-soft);
+            background: var(--bg-tint-soft);
             color: var(--text-muted);
             padding: 4px 10px;
             border-radius: 6px;
@@ -699,8 +701,8 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: 700;
-            color: var(--primary-green);
-            background: var(--bg-mint);
+            color: var(--primary-color);
+            background: var(--bg-tint);
             padding: 7px 15px;
             border-radius: 50px;
             transition: all 0.25s ease;
@@ -708,14 +710,14 @@
         }
 
         .code-link:hover {
-            background: var(--primary-green);
+            background: var(--primary-color);
             color: #fff;
             transform: translateX(2px);
         }
 
         /* ================= BENTO ABOUT & EDUCATION SECTION ================= */
         .about-bento-sec {
-            background: var(--bg-mint-soft);
+            background: var(--bg-tint-soft);
             padding: 95px 0;
             border-top: 1px solid var(--border-light);
             border-bottom: 1px solid var(--border-light);
@@ -766,8 +768,8 @@
         .badge-strip span {
             font-size: 13px;
             font-weight: 700;
-            background: var(--bg-mint);
-            color: var(--primary-green);
+            background: var(--bg-tint);
+            color: var(--primary-color);
             padding: 7px 16px;
             border-radius: 50px;
             transition: transform 0.2s ease;
@@ -784,11 +786,11 @@
         }
 
         .edu-card-pro {
-            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
             color: #fff;
             border-radius: 26px;
             padding: 30px;
-            box-shadow: 0 20px 35px -10px rgba(22, 101, 52, 0.3);
+            box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.3);
             transition: transform 0.3s ease;
         }
 
@@ -813,7 +815,7 @@
 
         .edu-card-pro p {
             font-size: 14px;
-            color: #d1fae5;
+            color: #e0e7ff;
         }
 
         .stats-pair {
@@ -834,14 +836,14 @@
 
         .stat-tile:hover {
             transform: translateY(-4px);
-            border-color: var(--primary-green);
+            border-color: var(--primary-color);
         }
 
         .stat-tile strong {
             display: block;
             font-size: 26px;
             font-weight: 800;
-            color: var(--primary-green);
+            color: var(--primary-color);
         }
 
         .stat-tile span {
@@ -869,8 +871,8 @@
 
         .exp-card:hover {
             transform: translateY(-6px);
-            border-color: var(--primary-green);
-            box-shadow: 0 22px 42px -12px rgba(22, 101, 52, 0.14);
+            border-color: var(--primary-color);
+            box-shadow: 0 22px 42px -12px rgba(79, 70, 229, 0.16);
         }
 
         .exp-header {
@@ -884,8 +886,8 @@
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: var(--bg-mint);
-            color: var(--primary-green);
+            background: var(--bg-tint);
+            color: var(--primary-color);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -894,7 +896,7 @@
         }
 
         .exp-card:hover .exp-icon {
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: #fff;
             transform: scale(1.08) rotate(-5deg);
         }
@@ -902,9 +904,9 @@
         .exp-pct {
             font-size: 13px;
             font-weight: 800;
-            color: var(--primary-green);
-            background: var(--bg-mint-soft);
-            border: 1px solid #dcfce7;
+            color: var(--primary-color);
+            background: var(--bg-tint-soft);
+            border: 1px solid #ede9fe;
             padding: 4px 12px;
             border-radius: 50px;
         }
@@ -923,7 +925,7 @@
 
         .progress-track {
             height: 7px;
-            background: var(--bg-mint);
+            background: var(--bg-tint);
             border-radius: 10px;
             overflow: hidden;
         }
@@ -931,18 +933,18 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary-green), var(--emerald));
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
             border-radius: 10px;
             transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* ================= CONTACT + DARK GREEN CTA ================= */
+        /* ================= CONTACT + MIDNIGHT INDIGO CTA ================= */
         .contact-section {
             padding: 40px 0 80px;
         }
 
         .contact-box {
-            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
             border-radius: 32px;
             padding: 56px 48px;
             color: #fff;
@@ -950,7 +952,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 48px;
             align-items: center;
-            box-shadow: 0 25px 50px -12px rgba(22, 101, 52, 0.35);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.35);
         }
 
         .contact-left h2 {
@@ -961,7 +963,7 @@
         }
 
         .contact-left p {
-            color: #d1fae5;
+            color: #e0e7ff;
             font-size: 15.5px;
             margin-bottom: 28px;
         }
@@ -1028,13 +1030,13 @@
         }
 
         .contact-form input:focus, .contact-form textarea:focus {
-            border-color: var(--primary-green);
-            box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.08);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         }
 
         .btn-submit {
             padding: 14px;
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-color), #6366f1);
             color: #fff;
             border: none;
             border-radius: 12px;
@@ -1045,7 +1047,7 @@
         }
 
         .btn-submit:hover {
-            background: var(--dark-green);
+            background: var(--dark-color);
             transform: translateY(-2px);
         }
 
@@ -1057,12 +1059,12 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: #fff;
             border: none;
             font-size: 16px;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(22, 101, 52, 0.3);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
             opacity: 0;
             pointer-events: none;
             transform: translateY(15px);
@@ -1077,7 +1079,6 @@
         }
 
         #backToTop:hover {
-            background: var(--dark-green);
             transform: translateY(-3px);
         }
 
@@ -1107,7 +1108,7 @@
         }
 
         .footer-links a:hover {
-            color: var(--primary-green);
+            color: var(--primary-color);
         }
 
         @media (max-width: 920px) {
@@ -1206,7 +1207,7 @@
                 </div>
 
                 <div class="hero-btns hero-anim-5">
-                    <a href="#contact" class="btn-green">CONTACT ME &rarr;</a>
+                    <a href="#contact" class="btn-primary">CONTACT ME &rarr;</a>
                     <a href="#projects" class="btn-outline">EXPLORE WORK</a>
                 </div>
             </div>
@@ -1411,7 +1412,7 @@
         </div>
     </section>
 
-    <!-- Full-Stack Expertise Section with Scroll-Triggered Skill Bars -->
+    <!-- Full-Stack Expertise Section -->
     <section id="expertise" class="section">
         <div class="container">
             <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
@@ -1483,7 +1484,7 @@
         </div>
     </section>
 
-    <!-- Contact & Dark Green CTA Section -->
+    <!-- Contact & Midnight Indigo CTA Section -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-box reveal">
@@ -1513,7 +1514,7 @@
                     <input type="email" placeholder="Your Email" required>
                     <textarea rows="4" placeholder="Tell me about your project or internship opportunity..." required></textarea>
                     <button type="submit" class="btn-submit">Send Message &rarr;</button>
-                    <p id="statusMsg" style="color: #166534; font-weight: 700; font-size: 13.5px;"></p>
+                    <p id="statusMsg" style="color: #4f46e5; font-weight: 700; font-size: 13.5px;"></p>
                 </form>
             </div>
 
