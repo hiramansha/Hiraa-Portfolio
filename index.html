@@ -1691,7 +1691,7 @@
         </div>
     </section>
 
-    <!-- Contact & Midnight Slate CTA Section (Connected to Cloudflare Pages + D1 Database) -->
+    <!-- Contact & Midnight Slate CTA Section (Calls Vercel /api/contact -> Cloudflare D1 Database) -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-box reveal">
@@ -1855,7 +1855,7 @@
             setTimeout(() => badge.textContent = 'Copy', 2000);
         });
 
-        // 8. Full-Stack Contact Form Submission -> Cloudflare Pages + D1 SQL Database (Works in Pakistan without VPN)
+        // 8. Full-Stack Contact Form Submission -> Vercel /api/contact -> Cloudflare D1 Database (Works in Pakistan without VPN)
         document.getElementById('contactForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
@@ -1865,7 +1865,7 @@
             status.textContent = '';
 
             try {
-                const res = await fetch('https://hiraa-portfolio.pages.dev/api/contact', {
+                const res = await fetch('/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
