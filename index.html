@@ -10,15 +10,40 @@
     <style>
         :root {
             --bg-main: #ffffff;
-            --bg-tint: #f3f0ff;
-            --bg-tint-soft: #f9f8ff;
-            --primary-color: #4f46e5;
-            --accent-color: #ec4899;
-            --dark-color: #1e1b4b;
+            --bg-surface: #ffffff;
+            --bg-tint: #e0f2fe;
+            --bg-tint-soft: #f0f9ff;
+            --primary-color: #0284c7;
+            --accent-color: #06b6d4;
+            --dark-color: #0f172a;
             --text-dark: #0f172a;
             --text-muted: #475569;
             --border-light: #e2e8f0;
-            --shadow-card: 0 20px 40px -15px rgba(79, 70, 229, 0.1);
+            --header-bg: rgba(255, 255, 255, 0.88);
+            --hero-grad: linear-gradient(135deg, #ffffff 42%, #e0f2fe 100%);
+            --preview-grad: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+            --tag-bg: #e0f2fe;
+            --pillar-bg: rgba(255, 255, 255, 0.85);
+            --shadow-card: 0 20px 40px -15px rgba(2, 132, 199, 0.12);
+        }
+
+        body.dark-mode {
+            --bg-main: #090d16;
+            --bg-surface: #111827;
+            --bg-tint: #0c4a6e;
+            --bg-tint-soft: #0f172a;
+            --primary-color: #38bdf8;
+            --accent-color: #22d3ee;
+            --dark-color: #020617;
+            --text-dark: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-light: #1e293b;
+            --header-bg: rgba(9, 13, 22, 0.88);
+            --hero-grad: linear-gradient(135deg, #090d16 42%, #0c243c 100%);
+            --preview-grad: linear-gradient(135deg, #0c4a6e 0%, #1e293b 100%);
+            --tag-bg: rgba(56, 189, 248, 0.15);
+            --pillar-bg: rgba(17, 24, 39, 0.85);
+            --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
         }
 
         * {
@@ -34,6 +59,7 @@
             color: var(--text-dark);
             line-height: 1.65;
             overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         #scroll-progress {
@@ -42,7 +68,7 @@
             left: 0;
             height: 3.5px;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), #8b5cf6);
+            background: linear-gradient(90deg, #0284c7, #06b6d4, #38bdf8);
             z-index: 3000;
             transition: width 0.1s ease-out;
         }
@@ -58,15 +84,15 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.88);
+            background: var(--header-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-light);
-            transition: box-shadow 0.3s ease;
+            transition: background-color 0.35s ease, box-shadow 0.3s ease;
         }
 
         header.scrolled {
-            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.15);
         }
 
         .nav-wrap {
@@ -90,7 +116,7 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             font-family: 'Playfair Display', serif;
             display: flex;
@@ -131,7 +157,7 @@
             left: 0;
             width: 0%;
             height: 2px;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(90deg, #0284c7, #06b6d4);
             transition: width 0.3s ease;
         }
 
@@ -149,27 +175,48 @@
             gap: 12px;
         }
 
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-light);
+            background: var(--bg-surface);
+            color: var(--text-dark);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: rotate(20deg) scale(1.05);
+        }
+
         .nav-cta {
             padding: 10px 22px;
-            background: linear-gradient(135deg, var(--primary-color), #6366f1);
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             border-radius: 50px;
             text-decoration: none;
             font-size: 13.5px;
             font-weight: 700;
             transition: all 0.25s ease;
-            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
         }
 
         .nav-cta:hover {
-            background: var(--dark-color);
+            background: #0f172a;
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
         }
 
         .mobile-toggle {
             display: none;
-            background: var(--bg-tint);
+            background: var(--tag-bg);
             border: none;
             width: 40px;
             height: 40px;
@@ -182,10 +229,11 @@
         /* ================= HERO SECTION ================= */
         .hero {
             position: relative;
-            background: linear-gradient(135deg, #ffffff 42%, var(--bg-tint) 100%);
+            background: var(--hero-grad);
             padding: 72px 0 85px;
             border-bottom: 1px solid var(--border-light);
             overflow: hidden;
+            transition: background 0.35s ease;
         }
 
         .ambient-orb {
@@ -200,7 +248,7 @@
         .orb-1 {
             width: 360px;
             height: 360px;
-            background: rgba(236, 72, 153, 0.14);
+            background: rgba(6, 182, 212, 0.16);
             top: -80px;
             right: 10%;
         }
@@ -208,7 +256,7 @@
         .orb-2 {
             width: 300px;
             height: 300px;
-            background: rgba(79, 70, 229, 0.14);
+            background: rgba(2, 132, 199, 0.15);
             bottom: -60px;
             left: 5%;
             animation-delay: 3s;
@@ -249,7 +297,7 @@
             color: var(--primary-color);
             text-transform: uppercase;
             margin-bottom: 14px;
-            background: #ede9fe;
+            background: var(--tag-bg);
             padding: 6px 14px;
             border-radius: 50px;
         }
@@ -263,9 +311,9 @@
         }
 
         @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(236, 72, 153, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
         }
 
         .hero h1 {
@@ -280,7 +328,7 @@
         .typing-role {
             font-size: 20px;
             font-weight: 700;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(90deg, #0284c7, #06b6d4);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 14px;
@@ -319,7 +367,7 @@
             font-size: 11.5px;
             font-weight: 700;
             line-height: 1.3;
-            background: rgba(255, 255, 255, 0.82);
+            background: var(--pillar-bg);
             padding: 10px 12px;
             border-radius: 14px;
             border: 1px solid var(--border-light);
@@ -328,14 +376,14 @@
 
         .pillar:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.12);
         }
 
         .pillar i {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: var(--bg-tint);
+            background: var(--tag-bg);
             color: var(--primary-color);
             display: flex;
             align-items: center;
@@ -351,24 +399,24 @@
 
         .btn-primary {
             padding: 14px 28px;
-            background: linear-gradient(135deg, var(--primary-color), #6366f1);
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             font-size: 14px;
             transition: all 0.25s ease;
-            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
+            box-shadow: 0 10px 22px rgba(2, 132, 199, 0.25);
         }
 
         .btn-primary:hover {
-            background: var(--dark-color);
+            background: #0f172a;
             transform: translateY(-3px);
         }
 
         .btn-outline {
             padding: 14px 28px;
-            background: #fff;
+            background: var(--bg-surface);
             color: var(--text-dark);
             border: 1.5px solid var(--border-light);
             border-radius: 50px;
@@ -384,37 +432,37 @@
             transform: translateY(-3px);
         }
 
-        /* Accordion Gallery */
+        /* 5 Interactive Expanding Accordion Cards */
         .accordion-gallery {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             height: 420px;
         }
 
         .acc-card {
             position: relative;
             flex: 1;
-            border-radius: 22px;
+            border-radius: 20px;
             overflow: hidden;
             cursor: pointer;
             transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease;
             background-size: cover;
             background-position: center;
-            box-shadow: 0 15px 35px rgba(30, 27, 75, 0.14);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.16);
         }
 
         .acc-card.active {
-            flex: 4.4;
+            flex: 4.8;
         }
 
         .acc-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(30, 27, 75, 0.94) 0%, rgba(30, 27, 75, 0.25) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.25) 60%, transparent 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 24px;
+            padding: 22px;
             color: #fff;
             opacity: 0;
             transform: translateY(10px);
@@ -427,20 +475,20 @@
         }
 
         .acc-overlay span {
-            font-size: 11px;
+            font-size: 10.5px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #f9a8d4;
+            color: #7dd3fc;
             font-weight: 700;
         }
 
         .acc-overlay h3 {
-            font-size: 20px;
+            font-size: 19px;
             margin: 4px 0 6px;
         }
 
         .acc-overlay p {
-            font-size: 13px;
+            font-size: 12.5px;
             color: #e2e8f0;
             margin: 0 0 10px;
         }
@@ -460,13 +508,13 @@
         }
 
         .acc-live-btn:hover {
-            background: var(--accent-color);
+            background: #0284c7;
         }
 
         /* ================= INFINITE TECH MARQUEE STRIP ================= */
         .marquee-strip {
-            background: var(--dark-color);
-            color: #e0e7ff;
+            background: #0f172a;
+            color: #e0f2fe;
             padding: 14px 0;
             overflow: hidden;
             white-space: nowrap;
@@ -474,6 +522,7 @@
             font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
+            border-bottom: 1px solid var(--border-light);
         }
 
         .marquee-track {
@@ -490,7 +539,7 @@
         }
 
         .marquee-track i {
-            color: #f472b6;
+            color: #38bdf8;
             margin-right: 8px;
         }
 
@@ -528,7 +577,7 @@
         .sec-label {
             font-size: 12px;
             font-weight: 800;
-            color: var(--accent-color);
+            color: var(--primary-color);
             letter-spacing: 1.8px;
             text-transform: uppercase;
             margin-bottom: 8px;
@@ -552,7 +601,7 @@
             padding: 9px 22px;
             border-radius: 50px;
             border: 1.5px solid var(--border-light);
-            background: #fff;
+            background: var(--bg-surface);
             color: var(--text-muted);
             font-weight: 700;
             font-size: 13.5px;
@@ -561,16 +610,15 @@
         }
 
         .tab-btn.active, .tab-btn:hover {
-            background: var(--primary-color);
+            background: #0284c7;
             color: #fff;
-            border-color: var(--primary-color);
+            border-color: #0284c7;
             transform: translateY(-2px);
         }
 
-        /* 2x2 Balanced Grid for 4 Real Projects */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 28px;
         }
 
@@ -578,7 +626,7 @@
             border-radius: 24px;
             overflow: hidden;
             border: 1px solid var(--border-light);
-            background: #fff;
+            background: var(--bg-surface);
             box-shadow: var(--shadow-card);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
             display: flex;
@@ -590,24 +638,24 @@
         .proj-card:hover {
             transform: translateY(-10px);
             border-color: var(--primary-color);
-            box-shadow: 0 28px 50px -15px rgba(79, 70, 229, 0.18);
+            box-shadow: 0 28px 50px -15px rgba(2, 132, 199, 0.22);
         }
 
         .proj-preview {
-            height: 215px;
+            height: 210px;
             padding: 18px 18px 0;
-            background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+            background: var(--preview-grad);
             position: relative;
             overflow: hidden;
         }
 
         .browser-window {
-            background: #fff;
+            background: var(--bg-surface);
             height: 100%;
             border-radius: 14px 14px 0 0;
-            border: 1px solid rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(2, 132, 199, 0.2);
             border-bottom: none;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             padding: 12px 14px;
             display: flex;
             flex-direction: column;
@@ -640,7 +688,7 @@
 
         .browser-dots span:first-child { background: #fca5a5; }
         .browser-dots span:nth-child(2) { background: #fde047; }
-        .browser-dots span:nth-child(3) { background: #c4b5fd; }
+        .browser-dots span:nth-child(3) { background: #38bdf8; }
 
         .browser-url {
             font-size: 10px;
@@ -665,25 +713,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #fff;
+            background: var(--bg-surface);
             padding: 8px 12px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: var(--text-dark);
             border: 1px solid var(--border-light);
         }
 
         .mockup-pill {
-            background: #ede9fe;
+            background: var(--tag-bg);
             color: var(--primary-color);
             padding: 2px 9px;
             border-radius: 50px;
-            font-size: 10.5px;
+            font-size: 10px;
         }
 
         .proj-body {
-            padding: 26px 26px 16px;
+            padding: 24px 24px 14px;
         }
 
         .proj-cat-tag {
@@ -691,28 +739,28 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: var(--accent-color);
+            color: var(--primary-color);
             margin-bottom: 6px;
             display: inline-block;
         }
 
         .proj-body h3 {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
             margin-bottom: 10px;
         }
 
         .proj-body p {
-            font-size: 14.5px;
+            font-size: 14px;
             color: var(--text-muted);
         }
 
         .proj-footer {
-            padding: 16px 26px 24px;
+            padding: 14px 24px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
@@ -723,11 +771,11 @@
         }
 
         .tech-chips span {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             background: var(--bg-tint-soft);
             color: var(--text-muted);
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 6px;
             border: 1px solid var(--border-light);
         }
@@ -739,35 +787,35 @@
 
         .live-link {
             text-decoration: none;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: #fff;
-            background: linear-gradient(135deg, var(--primary-color), #6366f1);
-            padding: 7px 15px;
-            border-radius: 50px;
-            transition: all 0.25s ease;
-            white-space: nowrap;
-        }
-
-        .live-link:hover {
-            background: var(--dark-color);
-            transform: translateY(-2px);
-        }
-
-        .code-link {
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary-color);
-            background: var(--bg-tint);
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             padding: 7px 14px;
             border-radius: 50px;
             transition: all 0.25s ease;
             white-space: nowrap;
         }
 
+        .live-link:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .code-link {
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: var(--tag-bg);
+            padding: 7px 13px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
         .code-link:hover {
-            background: var(--primary-color);
+            background: #0284c7;
             color: #fff;
         }
 
@@ -787,7 +835,7 @@
         }
 
         .bento-main {
-            background: #fff;
+            background: var(--bg-surface);
             border: 1px solid var(--border-light);
             border-radius: 26px;
             padding: 36px;
@@ -824,7 +872,7 @@
         .badge-strip span {
             font-size: 13px;
             font-weight: 700;
-            background: var(--bg-tint);
+            background: var(--tag-bg);
             color: var(--primary-color);
             padding: 7px 16px;
             border-radius: 50px;
@@ -842,11 +890,11 @@
         }
 
         .edu-card-pro {
-            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            background: linear-gradient(135deg, #0f172a, #0284c7);
             color: #fff;
             border-radius: 26px;
             padding: 30px;
-            box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.3);
             transition: transform 0.3s ease;
         }
 
@@ -871,7 +919,7 @@
 
         .edu-card-pro p {
             font-size: 14px;
-            color: #e0e7ff;
+            color: #e0f2fe;
         }
 
         .stats-pair {
@@ -881,7 +929,7 @@
         }
 
         .stat-tile {
-            background: #fff;
+            background: var(--bg-surface);
             border: 1px solid var(--border-light);
             border-radius: 22px;
             padding: 24px;
@@ -917,7 +965,7 @@
         }
 
         .exp-card {
-            background: #fff;
+            background: var(--bg-surface);
             border: 1px solid var(--border-light);
             border-radius: 22px;
             padding: 28px;
@@ -928,7 +976,7 @@
         .exp-card:hover {
             transform: translateY(-6px);
             border-color: var(--primary-color);
-            box-shadow: 0 22px 42px -12px rgba(79, 70, 229, 0.16);
+            box-shadow: 0 22px 42px -12px rgba(2, 132, 199, 0.2);
         }
 
         .exp-header {
@@ -942,7 +990,7 @@
             width: 48px;
             height: 48px;
             border-radius: 14px;
-            background: var(--bg-tint);
+            background: var(--tag-bg);
             color: var(--primary-color);
             display: flex;
             align-items: center;
@@ -952,7 +1000,7 @@
         }
 
         .exp-card:hover .exp-icon {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             transform: scale(1.08) rotate(-5deg);
         }
@@ -962,7 +1010,7 @@
             font-weight: 800;
             color: var(--primary-color);
             background: var(--bg-tint-soft);
-            border: 1px solid #ede9fe;
+            border: 1px solid var(--border-light);
             padding: 4px 12px;
             border-radius: 50px;
         }
@@ -981,7 +1029,7 @@
 
         .progress-track {
             height: 7px;
-            background: var(--bg-tint);
+            background: var(--bg-tint-soft);
             border-radius: 10px;
             overflow: hidden;
         }
@@ -989,18 +1037,18 @@
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(90deg, #0284c7, #06b6d4);
             border-radius: 10px;
             transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* ================= CONTACT + MIDNIGHT INDIGO CTA ================= */
+        /* ================= CONTACT + MIDNIGHT SLATE CTA ================= */
         .contact-section {
             padding: 40px 0 80px;
         }
 
         .contact-box {
-            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            background: linear-gradient(135deg, #0f172a, #0284c7);
             border-radius: 32px;
             padding: 56px 48px;
             color: #fff;
@@ -1008,7 +1056,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 48px;
             align-items: center;
-            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 25px 50px -12px rgba(2, 132, 199, 0.35);
         }
 
         .contact-left h2 {
@@ -1019,7 +1067,7 @@
         }
 
         .contact-left p {
-            color: #e0e7ff;
+            color: #e0f2fe;
             font-size: 15.5px;
             margin-bottom: 28px;
         }
@@ -1058,14 +1106,14 @@
         }
 
         .contact-form {
-            background: #fff;
+            background: var(--bg-surface);
             padding: 32px;
             border-radius: 24px;
             color: var(--text-dark);
             display: flex;
             flex-direction: column;
             gap: 14px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
         }
 
         .contact-form h3 {
@@ -1079,6 +1127,8 @@
             padding: 13px 16px;
             border-radius: 12px;
             border: 1.5px solid var(--border-light);
+            background: var(--bg-main);
+            color: var(--text-dark);
             font-family: inherit;
             font-size: 14px;
             outline: none;
@@ -1087,12 +1137,12 @@
 
         .contact-form input:focus, .contact-form textarea:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
         }
 
         .btn-submit {
             padding: 14px;
-            background: linear-gradient(135deg, var(--primary-color), #6366f1);
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             border: none;
             border-radius: 12px;
@@ -1103,7 +1153,7 @@
         }
 
         .btn-submit:hover {
-            background: var(--dark-color);
+            background: #0f172a;
             transform: translateY(-2px);
         }
 
@@ -1115,12 +1165,12 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
             color: #fff;
             border: none;
             font-size: 16px;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.35);
             opacity: 0;
             pointer-events: none;
             transform: translateY(15px);
@@ -1195,11 +1245,11 @@
                 top: 76px;
                 left: 0;
                 right: 0;
-                background: #fff;
+                background: var(--bg-surface);
                 flex-direction: column;
                 padding: 24px;
                 border-bottom: 1px solid var(--border-light);
-                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.12);
             }
             .nav-links.open {
                 display: flex;
@@ -1225,6 +1275,9 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Switch Light / Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
                 <a href="mailto:hiramansha527@gmail.com" class="nav-cta">Hire Me ↗</a>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
             </div>
@@ -1271,11 +1324,20 @@
                 </div>
             </div>
 
-            <!-- 4 Interactive Expanding Cards Linked to Your Real Live Projects -->
+            <!-- 5 Interactive Expanding Accordion Cards -->
             <div class="accordion-gallery hero-anim-4" id="accGallery">
-                <div class="acc-card active" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');">
+                <div class="acc-card active" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>01 &bull; Full-Stack Web App</span>
+                        <span>01 &bull; E-Commerce Store</span>
+                        <h3>HiraShoporaa</h3>
+                        <p>Modern online shopping storefront with product catalog &amp; cart experience.</p>
+                        <a href="https://hiramansha.github.io/HiraShoporaa/" target="_blank" rel="noopener" class="acc-live-btn">Live Preview ↗</a>
+                    </div>
+                </div>
+
+                <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');">
+                    <div class="acc-overlay">
+                        <span>02 &bull; Real Estate App</span>
                         <h3>Ayto HomeFinder</h3>
                         <p>Modern property discovery &amp; real estate search web application.</p>
                         <a href="https://ayto-homefinder.vercel.app" target="_blank" rel="noopener" class="acc-live-btn">Live Preview ↗</a>
@@ -1284,7 +1346,7 @@
 
                 <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>02 &bull; Interactive App</span>
+                        <span>03 &bull; Interactive App</span>
                         <h3>Quiz App</h3>
                         <p>Dynamic quiz web application with real-time scoring and instant feedback.</p>
                         <a href="https://quiz-app-hira.vercel.app/" target="_blank" rel="noopener" class="acc-live-btn">Live Preview ↗</a>
@@ -1293,7 +1355,7 @@
 
                 <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>03 &bull; API Integration</span>
+                        <span>04 &bull; API Integration</span>
                         <h3>Weather Forecast App</h3>
                         <p>Live city weather search powered by REST API integration &amp; clean UI.</p>
                         <a href="https://hiramansha.github.io/WeatherApp/" target="_blank" rel="noopener" class="acc-live-btn">Live Preview ↗</a>
@@ -1302,7 +1364,7 @@
 
                 <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>04 &bull; Personal Brand</span>
+                        <span>05 &bull; Personal Brand</span>
                         <h3>Hira.dev Portfolio</h3>
                         <p>Interactive full-stack developer portfolio with custom animations.</p>
                         <a href="https://hiramansha.github.io/Hiraa-Portfolio/" target="_blank" rel="noopener" class="acc-live-btn">Live Preview ↗</a>
@@ -1343,14 +1405,44 @@
                     <h2 class="sec-heading">Featured Projects</h2>
                 </div>
                 <div class="filter-bar">
-                    <button class="tab-btn active" data-filter="all">All Projects (4)</button>
+                    <button class="tab-btn active" data-filter="all">All Projects (5)</button>
                     <button class="tab-btn" data-filter="webapp">Web Apps &amp; APIs</button>
-                    <button class="tab-btn" data-filter="ui">UI/UX &amp; Frontend</button>
+                    <button class="tab-btn" data-filter="ui">UI/UX &amp; E-Commerce</button>
                 </div>
             </div>
 
             <div class="projects-grid">
-                <!-- Project 1: Ayto HomeFinder -->
+                <!-- Project 1: HiraShoporaa -->
+                <div class="proj-card reveal" data-cat="webapp ui">
+                    <div>
+                        <div class="proj-preview">
+                            <div class="browser-window">
+                                <div class="browser-bar">
+                                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                                    <span class="browser-url">hiramansha.github.io/HiraShoporaa</span>
+                                </div>
+                                <div class="mockup-ui">
+                                    <div class="mockup-row"><span>🛍️ HiraShoporaa Store</span><span class="mockup-pill">E-Commerce</span></div>
+                                    <div class="mockup-row"><span>Product Catalog &amp; Cart UI</span><span class="mockup-pill">Live Demo</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="proj-body">
+                            <span class="proj-cat-tag">E-Commerce Web App</span>
+                            <h3>HiraShoporaa</h3>
+                            <p>A modern online shopping storefront featuring curated product collections, interactive shopping cart logic, and a sleek responsive user experience.</p>
+                        </div>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="tech-chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                        <div class="proj-actions">
+                            <a href="https://hiramansha.github.io/HiraShoporaa/" target="_blank" rel="noopener" class="live-link">Live Demo ↗</a>
+                            <a href="https://github.com/hiramansha/HiraShoporaa" target="_blank" rel="noopener" class="code-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ayto HomeFinder -->
                 <div class="proj-card reveal" data-cat="webapp ui">
                     <div>
                         <div class="proj-preview">
@@ -1380,7 +1472,7 @@
                     </div>
                 </div>
 
-                <!-- Project 2: Interactive Quiz App -->
+                <!-- Project 3: Interactive Quiz App -->
                 <div class="proj-card reveal" data-cat="webapp">
                     <div>
                         <div class="proj-preview">
@@ -1410,7 +1502,7 @@
                     </div>
                 </div>
 
-                <!-- Project 3: Weather App -->
+                <!-- Project 4: Weather App -->
                 <div class="proj-card reveal" data-cat="webapp">
                     <div>
                         <div class="proj-preview">
@@ -1440,7 +1532,7 @@
                     </div>
                 </div>
 
-                <!-- Project 4: Developer Portfolio -->
+                <!-- Project 5: Developer Portfolio -->
                 <div class="proj-card reveal" data-cat="ui">
                     <div>
                         <div class="proj-preview">
@@ -1450,7 +1542,7 @@
                                     <span class="browser-url">hiramansha.github.io/Hiraa-Portfolio</span>
                                 </div>
                                 <div class="mockup-ui">
-                                    <div class="mockup-row"><span>✨ Hira.dev Portfolio</span><span class="mockup-pill">Full-Stack</span></div>
+                                    <div class="mockup-row"><span>✨ Hira.dev Portfolio</span><span class="mockup-pill">Dark/Light Mode</span></div>
                                     <div class="mockup-row"><span>Interactive Accordion &amp; Bento</span><span class="mockup-pill">60 FPS</span></div>
                                 </div>
                             </div>
@@ -1458,7 +1550,7 @@
                         <div class="proj-body">
                             <span class="proj-cat-tag">UI/UX &amp; Frontend</span>
                             <h3>Full-Stack Developer Portfolio</h3>
-                            <p>My personal portfolio crafted with an interactive accordion showcase, Bento grid layout, scroll-reveal animations, and responsive full-stack branding.</p>
+                            <p>My personal portfolio crafted with Light/Dark theme switching, an interactive accordion showcase, Bento grid layout, and scroll-reveal animations.</p>
                         </div>
                     </div>
                     <div class="proj-footer">
@@ -1489,7 +1581,7 @@
                             I am a Software Engineering Technology student and <strong>Full-Stack Web Developer</strong> passionate about creating complete, scalable, and user-friendly web applications. I work across both the frontend interface and backend database architecture.
                         </p>
                         <p>
-                            From designing responsive layouts with HTML5, CSS3, and JavaScript to developing server-side functionality with PHP, MySQL, and REST APIs, I enjoy turning complex ideas into reliable digital products.
+                            From designing responsive e-commerce stores and portfolios with HTML5, CSS3, and JavaScript to developing server-side functionality with PHP, MySQL, and REST APIs, I enjoy turning complex ideas into reliable digital products.
                         </p>
                     </div>
                     <div class="badge-strip">
@@ -1509,7 +1601,7 @@
 
                     <div class="stats-pair">
                         <div class="stat-tile">
-                            <strong>4+ Live</strong>
+                            <strong>5+ Live</strong>
                             <span>Deployed Projects</span>
                         </div>
                         <div class="stat-tile">
@@ -1594,7 +1686,7 @@
         </div>
     </section>
 
-    <!-- Contact & Midnight Indigo CTA Section -->
+    <!-- Contact & Midnight Slate CTA Section -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-box reveal">
@@ -1624,7 +1716,7 @@
                     <input type="email" placeholder="Your Email" required>
                     <textarea rows="4" placeholder="Tell me about your project or internship opportunity..." required></textarea>
                     <button type="submit" class="btn-submit">Send Message &rarr;</button>
-                    <p id="statusMsg" style="color: #4f46e5; font-weight: 700; font-size: 13.5px;"></p>
+                    <p id="statusMsg" style="color: #0284c7; font-weight: 700; font-size: 13.5px;"></p>
                 </form>
             </div>
 
@@ -1642,6 +1734,23 @@
     <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
 
     <script>
+        // 0. Light / Dark Mode Toggle with LocalStorage Persistence
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const savedTheme = localStorage.getItem('hiraPortfolioTheme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeIcon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+            localStorage.setItem('hiraPortfolioTheme', isDark ? 'dark' : 'light');
+        });
+
         // 1. Live Typing Animation in Hero
         const roles = ["Full-Stack Web Developer", "UI/UX Designer", "Software Engineering Student", "PHP & MySQL Developer"];
         let rIdx = 0, cIdx = 0, deleting = false;
