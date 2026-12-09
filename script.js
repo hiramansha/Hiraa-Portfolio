@@ -5,17 +5,13 @@
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
-
     contactForm.addEventListener("submit", function (event) {
-
         event.preventDefault();
 
         const nameInput = document.querySelector("#name");
         const formMessage = document.querySelector("#form-message");
-
         const name = nameInput ? nameInput.value.trim() : "there";
 
-        // Show success message
         if (formMessage) {
             formMessage.textContent =
                 "Thank you, " + name + "! Your message has been received.";
@@ -28,11 +24,8 @@ if (contactForm) {
             );
         }
 
-        // Clear form
         contactForm.reset();
-
     });
-
 }
 
 
@@ -44,101 +37,105 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 if (menuToggle && navLinks) {
-
-    // Open / close mobile menu
     menuToggle.addEventListener("click", function () {
-
         navLinks.classList.toggle("active");
-
         const isOpen = navLinks.classList.contains("active");
 
         menuToggle.setAttribute(
             "aria-label",
             isOpen ? "Close menu" : "Open menu"
         );
-
     });
 
-
-    // Close menu when a navigation link is clicked
-    const navigationLinks =
-        document.querySelectorAll(".nav-links a");
+    const navigationLinks = document.querySelectorAll(".nav-links a");
 
     navigationLinks.forEach(function (link) {
-
         link.addEventListener("click", function () {
-
             navLinks.classList.remove("active");
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open menu"
-            );
-
+            menuToggle.setAttribute("aria-label", "Open menu");
         });
-
     });
-
 }
 
 
 // ===============================
-// SCROLL REVEAL ANIMATION
+// SMOOTH SCROLL REVEAL & SKILL BARS
 // ===============================
 
 const revealElements = document.querySelectorAll(
     ".section, .project-card, .skill-card, .education-card, .about-box"
 );
 
-function revealOnScroll() {
+// Store target widths of skill bars and reset to 0 initially
+const skillBars = document.querySelectorAll(".skill-line span");
+skillBars.forEach(function (bar) {
+    bar.dataset.targetWidth = bar.style.width;
+    bar.style.width = "0%";
+});
 
-    revealElements.forEach(function (element) {
+const revealObserver = new IntersectionObserver(
+    function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
 
-        const elementTop =
-            element.getBoundingClientRect().top;
+                // Animate skill bar inside skill-card when visible
+                if (entry.target.classList.contains("skill-card")) {
+                    const bar = entry.target.querySelector(".skill-line span");
+                    if (bar && bar.dataset.targetWidth) {
+                        setTimeout(function () {
+                            bar.style.width = bar.dataset.targetWidth;
+                        }, 200);
+                    }
+                }
 
-        const windowHeight = window.innerHeight;
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+    }
+);
 
-        if (elementTop < windowHeight - 100) {
-
-            element.classList.add("show");
-
-        }
-
-    });
-
-}
-
-
-// Run when page loads
-window.addEventListener("load", revealOnScroll);
-
-// Run while scrolling
-window.addEventListener("scroll", revealOnScroll);
+revealElements.forEach(function (element) {
+    revealObserver.observe(element);
+});
 
 
 // ===============================
-// NAVBAR SHADOW ON SCROLL
+// NAVBAR SHADOW & ACTIVE LINK ON SCROLL
 // ===============================
 
 const navbar = document.querySelector("nav");
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
 
 function updateNavbar() {
-
-    if (!navbar) {
-        return;
+    if (navbar) {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
     }
 
-    if (window.scrollY > 50) {
+    // Highlight active section link in navbar
+    let currentSection = "";
+    sections.forEach(function (section) {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+            currentSection = section.getAttribute("id");
+        }
+    });
 
-        navbar.classList.add("scrolled");
-
-    } else {
-
-        navbar.classList.remove("scrolled");
-
-    }
-
+    navItems.forEach(function (link) {
+        link.style.color = "";
+        if (currentSection && link.getAttribute("href") === "#" + currentSection) {
+            link.style.color = "var(--pink)";
+        }
+    });
 }
 
 window.addEventListener("scroll", updateNavbar);
@@ -152,43 +149,23 @@ window.addEventListener("load", updateNavbar);
 const topButton = document.querySelector("#scroll-top");
 
 if (topButton) {
-
     function updateScrollButton() {
-
         if (window.scrollY > 400) {
-
             topButton.classList.add("show");
-
         } else {
-
             topButton.classList.remove("show");
-
         }
-
     }
 
+    window.addEventListener("scroll", updateScrollButton);
+    window.addEventListener("load", updateScrollButton);
 
-    window.addEventListener(
-        "scroll",
-        updateScrollButton
-    );
-
-    window.addEventListener(
-        "load",
-        updateScrollButton
-    );
-
-
-    // Scroll to top
     topButton.addEventListener("click", function () {
-
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
-
     });
-
 }
 
 
@@ -196,80 +173,31 @@ if (topButton) {
 // DARK / LIGHT MODE
 // ===============================
 
-const themeToggle =
-    document.querySelector("#theme-toggle");
+const themeToggle = document.querySelector("#theme-toggle");
 
 if (themeToggle) {
+    const savedTheme = localStorage.getItem("theme");
 
-    // Check previously saved theme
-    const savedTheme =
-        localStorage.getItem("theme");
-
-
-    // Apply saved dark mode
     if (savedTheme === "dark") {
-
         document.body.classList.add("dark-mode");
-
         themeToggle.textContent = "☀";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
     } else {
-
         themeToggle.textContent = "☾";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
     }
 
-
-    // Toggle theme
     themeToggle.addEventListener("click", function () {
-
         document.body.classList.toggle("dark-mode");
 
-
-        if (
-            document.body.classList.contains("dark-mode")
-        ) {
-
-            // Dark mode
+        if (document.body.classList.contains("dark-mode")) {
             themeToggle.textContent = "☀";
-
-            themeToggle.setAttribute(
-                "aria-label",
-                "Switch to light mode"
-            );
-
-            localStorage.setItem(
-                "theme",
-                "dark"
-            );
-
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+            localStorage.setItem("theme", "dark");
         } else {
-
-            // Light mode
             themeToggle.textContent = "☾";
-
-            themeToggle.setAttribute(
-                "aria-label",
-                "Switch to dark mode"
-            );
-
-            localStorage.setItem(
-                "theme",
-                "light"
-            );
-
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+            localStorage.setItem("theme", "light");
         }
-
     });
-
 }
