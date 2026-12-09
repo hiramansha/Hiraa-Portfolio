@@ -1157,6 +1157,11 @@
             transform: translateY(-2px);
         }
 
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
         /* Back to Top Button */
         #backToTop {
             position: fixed;
@@ -1686,7 +1691,7 @@
         </div>
     </section>
 
-    <!-- Contact & Midnight Slate CTA Section -->
+    <!-- Contact & Midnight Slate CTA Section (Connected to Cloudflare Worker + D1 Database) -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-box reveal">
@@ -1710,12 +1715,12 @@
                     </div>
                 </div>
 
-                <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('statusMsg').textContent='✓ Message sent! Hira will get back to you soon.'; this.reset();">
+                <form class="contact-form" id="contactForm">
                     <h3>Send a Quick Message</h3>
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea rows="4" placeholder="Tell me about your project or internship opportunity..." required></textarea>
-                    <button type="submit" class="btn-submit">Send Message &rarr;</button>
+                    <input type="text" id="senderName" placeholder="Your Name" required>
+                    <input type="email" id="senderEmail" placeholder="Your Email" required>
+                    <textarea rows="4" id="senderMessage" placeholder="Tell me about your project or internship opportunity..." required></textarea>
+                    <button type="submit" class="btn-submit" id="submitBtn">Send Message &rarr;</button>
                     <p id="statusMsg" style="color: #0284c7; font-weight: 700; font-size: 13.5px;"></p>
                 </form>
             </div>
@@ -1848,6 +1853,43 @@
             const badge = document.getElementById('copyBadge');
             badge.textContent = 'Copied ✓';
             setTimeout(() => badge.textContent = 'Copy', 2000);
+        });
+
+        // 8. Full-Stack Contact Form Submission -> Cloudflare Worker + D1 SQL Database
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('statusMsg');
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            status.textContent = '';
+
+            try {
+                const res = await fetch('https://hiraa-portfolio.23-st-028.workers.dev/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('senderName').value,
+                        email: document.getElementById('senderEmail').value,
+                        message: document.getElementById('senderMessage').value
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    status.style.color = '#0284c7';
+                    status.textContent = '✓ Message saved to Cloudflare D1 Database! Hira will reply soon.';
+                    this.reset();
+                } else {
+                    status.style.color = '#dc2626';
+                    status.textContent = '✕ Error: ' + (data.error || 'Could not send message.');
+                }
+            } catch (err) {
+                status.style.color = '#dc2626';
+                status.textContent = '✕ Network error. If in Pakistan, enable VPN to reach workers.dev.';
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = 'Send Message &rarr;';
         });
     </script>
 </body>
