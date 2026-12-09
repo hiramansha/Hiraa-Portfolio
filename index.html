@@ -1691,7 +1691,7 @@
         </div>
     </section>
 
-    <!-- Contact & Midnight Slate CTA Section (Connected to Cloudflare Worker + D1 Database) -->
+    <!-- Contact & Midnight Slate CTA Section (Connected to Cloudflare Pages + D1 Database) -->
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-box reveal">
@@ -1855,7 +1855,7 @@
             setTimeout(() => badge.textContent = 'Copy', 2000);
         });
 
-        // 8. Full-Stack Contact Form Submission -> Cloudflare Worker + D1 SQL Database
+        // 8. Full-Stack Contact Form Submission -> Cloudflare Pages + D1 SQL Database (Works in Pakistan without VPN)
         document.getElementById('contactForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
@@ -1865,7 +1865,7 @@
             status.textContent = '';
 
             try {
-                const res = await fetch('https://hiraa-portfolio.23-st-028.workers.dev/api/contact', {
+                const res = await fetch('https://hiraa-portfolio.pages.dev/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -1885,7 +1885,7 @@
                 }
             } catch (err) {
                 status.style.color = '#dc2626';
-                status.textContent = '✕ Network error. If in Pakistan, enable VPN to reach workers.dev.';
+                status.textContent = '✕ Network error. Please try again.';
             }
 
             btn.disabled = false;
