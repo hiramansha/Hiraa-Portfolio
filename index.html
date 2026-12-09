@@ -1,475 +1,837 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hira Mansha - Frontend Web Developer & Software Engineering Student building modern, interactive web experiences.">
     <title>Hira Mansha | Frontend Web Developer</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-mint: #eef7f1;
+            --bg-mint-soft: #f5faf7;
+            --primary-green: #166534;
+            --accent-green: #22c55e;
+            --dark-green: #0f3d22;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --border-light: #e5e7eb;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-cta {
+            padding: 10px 22px;
+            background: var(--primary-green);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--dark-green);
+        }
+
+        /* Hero Section (Exact Video Style with Expanding Vertical Panels) */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 45%, var(--bg-mint) 100%);
+            padding: 70px 0 90px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        /* 3 Mini Feature Pillars (Like Video) */
+        .mini-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+
+        .pillar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .pillar i {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-mint);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-green {
+            padding: 13px 26px;
+            background: var(--primary-green);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .btn-green:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            padding: 13px 26px;
+            background: #fff;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-light);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        /* Expanding Vertical Accordion Cards (Signature Animation from Video) */
+        .accordion-gallery {
+            display: flex;
+            gap: 12px;
+            height: 410px;
+        }
+
+        .acc-card {
+            position: relative;
+            flex: 1;
+            border-radius: 22px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .acc-card.active, .acc-card:hover {
+            flex: 4.2;
+        }
+
+        .acc-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 61, 34, 0.88) 0%, rgba(15, 61, 34, 0.15) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .acc-card.active .acc-overlay, .acc-card:hover .acc-overlay {
+            opacity: 1;
+        }
+
+        .acc-overlay span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #86efac;
+            font-weight: 700;
+        }
+
+        .acc-overlay h3 {
+            font-size: 20px;
+            margin: 4px 0 6px;
+        }
+
+        .acc-overlay p {
+            font-size: 13px;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        /* Projects Filter Section (Like Video) */
+        .section {
+            padding: 85px 0;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-light);
+            background: #fff;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--bg-mint);
+            color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .proj-card {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #fff;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .proj-thumb {
+            height: 200px;
+            background: var(--bg-mint);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: var(--primary-green);
+        }
+
+        .proj-body {
+            padding: 24px;
+        }
+
+        .proj-body h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .proj-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .proj-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .proj-meta a {
+            text-decoration: none;
+            color: var(--primary-green);
+        }
+
+        /* Editorial About & Capabilities Section (Exact Video Layout) */
+        .about-editorial {
+            background: var(--bg-mint-soft);
+            padding: 85px 0;
+        }
+
+        .sec-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary-green);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sec-heading {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .cap-list {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .cap-item {
+            background: #fff;
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border-light);
+        }
+
+        .cap-item h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cap-item h4 i {
+            color: var(--primary-green);
+        }
+
+        .cap-item p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Expertise Grid (6-Box Layout from Video) */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 36px;
+        }
+
+        .exp-card {
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid var(--border-light);
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .exp-card:hover {
+            border-color: var(--primary-green);
+        }
+
+        .exp-card i {
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 14px;
+        }
+
+        .exp-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .exp-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Testimonial / Quote Strip */
+        .quote-box {
+            max-width: 720px;
+            margin: 60px auto 0;
+            text-align: center;
+            padding: 36px;
+            background: var(--bg-mint);
+            border-radius: 24px;
+        }
+
+        .quote-box p {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .quote-box span {
+            font-size: 13.5px;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        /* Dark Green CTA Banner (Exact Video Bottom Banner) */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: #fff;
+            border-radius: 28px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 40px auto 80px;
+        }
+
+        .cta-banner h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cta-banner p {
+            color: #d1fae5;
+            max-width: 580px;
+            margin: 0 auto 28px;
+            font-size: 15.5px;
+        }
+
+        .cta-banner-btns {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            padding: 13px 28px;
+            background: #fff;
+            color: var(--dark-green);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+
+        .btn-trans {
+            padding: 13px 28px;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+
+        /* Contact & Footer */
+        .contact-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-light);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+            .accordion-gallery {
+                height: 300px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
 <body>
 
-<!-- Top Scroll Progress Bar -->
-<div id="scroll-progress"></div>
-
-<!-- ================= NAVBAR ================= -->
-<nav>
-    <div class="logo-wrapper">
-        <div class="monogram-badge">HM</div>
-        <div class="logo">
-            Hira<span>.</span>dev
+    <!-- Navbar -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">
+                <div class="logo-circle">HM</div>
+                Hira<span>.dev</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#projects">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="mailto:hira.mansha99@gmail.com" class="nav-cta">Hire Me ↗</a>
         </div>
-    </div>
+    </header>
 
-    <!-- Mobile Menu Button -->
-    <button class="menu-toggle" aria-label="Open menu">
-        ☰
-    </button>
+    <!-- Hero Section with Expanding Vertical Accordion Cards -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-tag">Build &bull; Design &bull; Develop</span>
+                <h1>Welcome to Hira's<br>Design Sphere</h1>
+                <p>
+                    Hi, I'm <strong>Hira Mansha</strong> — a Frontend Web Developer &amp; Software Engineering student turning creative ideas into fast, responsive, and interactive digital solutions.
+                </p>
 
-    <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-
-        <!-- Dark / Light Mode -->
-        <button 
-            id="theme-toggle" 
-            class="theme-toggle" 
-            aria-label="Toggle dark mode"> 
-            ☾ 
-        </button>
-    </div>
-</nav>
-
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-    <div class="hero-container">
-
-        <!-- Left Side -->
-        <div class="hero-text">
-            <div class="hero-label">
-                <span class="pulse-dot"></span>
-                AVAILABLE FOR FREELANCE &amp; INTERNSHIPS
-            </div>
-
-            <h1>
-                Hi, I'm
-                <span class="gradient-text">Hira Mansha</span>
-            </h1>
-
-            <h2>
-                I am a <span id="typing-text" class="typing-highlight">Frontend Web Developer</span><span class="cursor">|</span>
-            </h2>
-
-            <div class="script-tagline">Build &bull; Design &bull; Develop</div>
-
-            <p>
-                <strong>Turning Ideas Into Digital Solutions.</strong> Crafting fast, interactive, 
-                and visually stunning web applications by combining clean architecture with 
-                modern UI/UX design.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">
-                    Explore Projects ↗
-                </a>
-                <a href="#contact" class="btn secondary-btn">
-                    Let's Talk
-                </a>
-            </div>
-
-            <div class="hero-social">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript (ES6+)</span>
-                <span>Bootstrap</span>
-                <span>Git &amp; GitHub</span>
-                <span>UI/UX Design</span>
-            </div>
-        </div>
-
-        <!-- Right Side -->
-        <div class="hero-visual">
-            <div class="glow-orb orb-one"></div>
-            <div class="glow-orb orb-two"></div>
-
-            <div class="profile-card">
-                <div class="card-monogram">HM</div>
-                <div class="profile-placeholder">
-                    <img
-                        src="https://img.freepik.com/free-psd/3d-illustration-female-graphic-designer-character-working-laptop_23-2149501796.jpg"
-                        onerror="this.onerror=null; this.src='https://api.dicebear.com/9.x/notionists/svg?seed=HiraDeveloper&backgroundColor=e0e7ff';"
-                        alt="Hira Mansha - Frontend Developer"
-                        class="profile-image"
-                    >
+                <div class="mini-pillars">
+                    <div class="pillar">
+                        <i class="fas fa-user-check"></i>
+                        <span>USER-CENTRIC<br>DESIGNS</span>
+                    </div>
+                    <div class="pillar">
+                        <i class="fas fa-code"></i>
+                        <span>CLEAN &amp; MODERN<br>SOLUTIONS</span>
+                    </div>
+                    <div class="pillar">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>RESPONSIVE<br>WEB APPS</span>
+                    </div>
                 </div>
 
-                <div class="profile-info">
-                    <h3>Hira Mansha</h3>
-                    <p>Frontend Developer &amp; SE Student</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn-green">CONTACT ME &rarr;</a>
+                    <a href="#projects" class="btn-outline">EXPLORE WORK</a>
                 </div>
             </div>
 
-            <!-- Floating Badges -->
-            <div class="floating-card card-one">
-                <span>⚡</span>
-                Interactive UI
-            </div>
-
-            <div class="floating-card card-two">
-                <span>🚀</span>
-                Clean Code
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= ABOUT ================= -->
-<section id="about" class="section about">
-    <div class="section-heading">
-        <span>DISCOVER</span>
-        <h2>About <strong>Me</strong></h2>
-        <p>
-            Passionate about turning creative concepts into functional, responsive code.
-        </p>
-    </div>
-
-    <div class="about-container">
-        <div class="about-text">
-            <h3>Building scalable &amp; modern web solutions with precision.</h3>
-
-            <p>
-                I am a Software Engineering Technology student and Frontend Web Developer 
-                focused on crafting clean, accessible, and dynamic user interfaces. 
-                Over time, I have leveled up from static layouts to interactive JavaScript 
-                web applications.
-            </p>
-
-            <p>
-                From building practical tools like a Digital Ledger to designing sleek 
-                responsive portfolios, I love solving real-world problems through code.
-            </p>
-
-            <!-- Communication & Languages Badges (Inspired by Reference Design) -->
-            <div class="languages-box">
-                <span class="lang-title">Communication:</span>
-                <span class="lang-pill">✓ English</span>
-                <span class="lang-pill">✓ Urdu</span>
-            </div>
-        </div>
-
-        <div class="about-boxes">
-            <div class="about-box">
-                <h3>01</h3>
-                <p>Modern UI/UX</p>
-            </div>
-
-            <div class="about-box">
-                <h3>02</h3>
-                <p>Mobile-First Design</p>
-            </div>
-
-            <div class="about-box">
-                <h3>03</h3>
-                <p>Dynamic JS Apps</p>
-            </div>
-
-            <div class="about-box">
-                <h3>04</h3>
-                <p>Problem Solving</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- ================= SKILLS ================= -->
-<section id="skills" class="section skills-section">
-    <div class="section-heading">
-        <span>CAPABILITIES</span>
-        <h2>Technical <strong>Skills</strong></h2>
-        <p>
-            Technologies, frameworks, and tools in my development toolkit.
-        </p>
-    </div>
-
-    <div class="skills">
-        <div class="skill-card">
-            <div class="skill-top">
-                <span class="skill-number">01</span>
-                <span class="skill-percent">95%</span>
-            </div>
-            <h3>HTML5 &amp; Semantic Architecture</h3>
-            <p>
-                Structuring clean, accessible, SEO-optimized web pages following modern web standards.
-            </p>
-            <div class="skill-line">
-                <span style="width: 95%;"></span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-top">
-                <span class="skill-number">02</span>
-                <span class="skill-percent">90%</span>
-            </div>
-            <h3>CSS3, Bootstrap &amp; Animations</h3>
-            <p>
-                Designing fluid responsive layouts, glassmorphism effects, keyframe animations, and theme systems.
-            </p>
-            <div class="skill-line">
-                <span style="width: 90%;"></span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-top">
-                <span class="skill-number">03</span>
-                <span class="skill-percent">82%</span>
-            </div>
-            <h3>JavaScript (ES6+) &amp; DOM</h3>
-            <p>
-                Building interactive interfaces, state management, LocalStorage web apps, and smooth scroll observers.
-            </p>
-            <div class="skill-line">
-                <span style="width: 82%;"></span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-top">
-                <span class="skill-number">04</span>
-                <span class="skill-percent">85%</span>
-            </div>
-            <h3>Git, GitHub &amp; VS Code</h3>
-            <p>
-                Version control workflows, repository management, and continuous deployment via GitHub Pages.
-            </p>
-            <div class="skill-line">
-                <span style="width: 85%;"></span>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- ================= PROJECTS ================= -->
-<section id="projects" class="section projects">
-    <div class="section-heading">
-        <span>SELECTED WORK</span>
-        <h2>Featured <strong>Projects</strong></h2>
-        <p>
-            Filter through my recent web applications and UI designs.
-        </p>
-    </div>
-
-    <!-- Interactive Filter Buttons -->
-    <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="webapp">Web Apps</button>
-        <button class="filter-btn" data-filter="ui">UI / Frontend</button>
-    </div>
-
-    <div class="projects-grid">
-
-        <!-- Project 1 -->
-        <div class="project-card" data-category="webapp">
-            <div class="project-top">
-                <span>01</span>
-                <a href="https://github.com/hiramansha" target="_blank" rel="noopener" aria-label="View Digital Ledger">↗</a>
-            </div>
-
-            <h3>Digital Ledger System</h3>
-
-            <p>
-                An installment sales and customer balance tracking web app built 
-                for small businesses with real-time calculation logic.
-            </p>
-
-            <div class="project-tags">
-                <span>JavaScript</span>
-                <span>Web App</span>
-                <span>HTML5/CSS3</span>
-            </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card" data-category="ui">
-            <div class="project-top">
-                <span>02</span>
-                <a href="https://github.com/hiramansha/Hiraa-Portfolio" target="_blank" rel="noopener" aria-label="View Portfolio">↗</a>
-            </div>
-
-            <h3>Modern Developer Portfolio</h3>
-
-            <p>
-                A responsive portfolio featuring live typing animation, project filters, 
-                dark/light theme switcher, and scroll reveal interactions.
-            </p>
-
-            <div class="project-tags">
-                <span>UI/UX</span>
-                <span>Animations</span>
-                <span>Responsive</span>
-            </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card" data-category="webapp ui">
-            <div class="project-top">
-                <span>03</span>
-                <a href="https://github.com/hiramansha" target="_blank" rel="noopener" aria-label="View Interactive App">↗</a>
-            </div>
-
-            <h3>Interactive Task &amp; UI Dashboard</h3>
-
-            <p>
-                A sleek browser-based productivity interface leveraging CSS Grid, 
-                custom variables, and dynamic DOM manipulation.
-            </p>
-
-            <div class="project-tags">
-                <span>ES6+</span>
-                <span>CSS Grid</span>
-                <span>DOM API</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= EDUCATION ================= -->
-<section id="education" class="section education">
-    <div class="section-heading">
-        <span>ACADEMICS</span>
-        <h2>My <strong>Education</strong></h2>
-    </div>
-
-    <div class="education-card">
-        <div class="education-icon">
-            🎓
-        </div>
-
-        <div>
-            <span class="education-date">
-                2023 – Present
-            </span>
-
-            <h3>
-                BS Software Engineering Technology
-            </h3>
-
-            <p>
-                Punjab Tianjin University of Technology, Lahore
-            </p>
-
-            <p class="education-description">
-                Studying software engineering principles, modern web technologies, 
-                object-oriented programming, and database systems.
-            </p>
-        </div>
-    </div>
-</section>
-
-
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="section contact">
-    <div class="section-heading">
-        <span>CONTACT</span>
-        <h2>Let's <strong>Connect</strong></h2>
-        <p>
-            Have an exciting project, internship, or collaboration idea? Reach out!
-        </p>
-    </div>
-
-    <div class="contact-container">
-        <div class="contact-info">
-            <h3>Let's build something impactful.</h3>
-
-            <p>
-                I am actively looking for frontend development opportunities, 
-                freelance projects, and tech collaborations.
-            </p>
-
-            <div class="contact-detail">
-                <span>✉</span>
-                <div>
-                    <small>Email</small>
-                    <p><a href="mailto:hira.mansha99@gmail.com">hira.mansha99@gmail.com</a></p>
+            <!-- 4 Interactive Expanding Cards (Hover or Click) -->
+            <div class="accordion-gallery">
+                <div class="acc-card active" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80');">
+                    <div class="acc-overlay">
+                        <span>01 &bull; Web App</span>
+                        <h3>Digital Ledger System</h3>
+                        <p>Real-time installment &amp; customer balance tracking built with JavaScript.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="contact-detail">
-                <span>💻</span>
-                <div>
-                    <small>GitHub</small>
-                    <p><a href="https://github.com/hiramansha" target="_blank" rel="noopener">github.com/hiramansha</a></p>
+                <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80');">
+                    <div class="acc-overlay">
+                        <span>02 &bull; UI/UX Design</span>
+                        <h3>Modern Developer Portfolio</h3>
+                        <p>Interactive layouts, custom animations, and responsive web architecture.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="contact-detail">
-                <span>📍</span>
-                <div>
-                    <small>Location</small>
-                    <p>Lahore, Pakistan</p>
+                <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80');">
+                    <div class="acc-overlay">
+                        <span>03 &bull; Dashboard</span>
+                        <h3>Task &amp; UI Dashboard</h3>
+                        <p>Productivity interface built using CSS Grid &amp; dynamic DOM manipulation.</p>
+                    </div>
+                </div>
+
+                <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80');">
+                    <div class="acc-overlay">
+                        <span>04 &bull; Academics</span>
+                        <h3>BS Software Engineering</h3>
+                        <p>Punjab Tianjin University of Technology, Lahore (2023 – Present).</p>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <form id="contact-form">
-            <input
-                type="text"
-                id="name"
-                placeholder="Your Name"
-                required
-            >
+    <!-- Selected Work Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="filter-bar">
+                <button class="tab-btn active" data-filter="all">All Work</button>
+                <button class="tab-btn" data-filter="webapp">Web Applications</button>
+                <button class="tab-btn" data-filter="ui">UI/UX &amp; Frontend</button>
+            </div>
 
-            <input
-                type="email"
-                id="email"
-                placeholder="Your Email"
-                required
-            >
+            <div class="projects-grid">
+                <div class="proj-card" data-cat="webapp">
+                    <div class="proj-thumb"><i class="fas fa-calculator"></i></div>
+                    <div class="proj-body">
+                        <h3>Digital Ledger System</h3>
+                        <p>An installment sales and customer balance tracking web application built for small businesses with real-time calculation logic.</p>
+                        <div class="proj-meta">
+                            <span>HTML5 &bull; CSS3 &bull; JS</span>
+                            <a href="https://github.com/hiramansha" target="_blank">GitHub ↗</a>
+                        </div>
+                    </div>
+                </div>
 
-            <textarea
-                id="message"
-                placeholder="Tell me about your project or opportunity..."
-                required
-            ></textarea>
+                <div class="proj-card" data-cat="ui">
+                    <div class="proj-thumb"><i class="fas fa-laptop-code"></i></div>
+                    <div class="proj-body">
+                        <h3>Modern Developer Portfolio</h3>
+                        <p>A sleek, responsive personal portfolio featuring interactive accordion cards, category filtering, and modern typography.</p>
+                        <div class="proj-meta">
+                            <span>UI/UX &bull; Responsive</span>
+                            <a href="https://github.com/hiramansha/Hiraa-Portfolio" target="_blank">GitHub ↗</a>
+                        </div>
+                    </div>
+                </div>
 
-            <button type="submit" class="btn primary-btn">
-                Send Message ✦
-            </button>
+                <div class="proj-card" data-cat="webapp ui">
+                    <div class="proj-thumb"><i class="fas fa-layer-group"></i></div>
+                    <div class="proj-body">
+                        <h3>Interactive Task &amp; UI Dashboard</h3>
+                        <p>A browser-based productivity interface leveraging CSS Grid, custom variables, and dynamic DOM manipulation.</p>
+                        <div class="proj-meta">
+                            <span>ES6+ &bull; CSS Grid</span>
+                            <a href="https://github.com/hiramansha" target="_blank">GitHub ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <p id="form-message" class="form-status"></p>
-        </form>
+    <!-- Editorial About & Education Section -->
+    <section id="about" class="about-editorial">
+        <div class="container">
+            <span class="sec-label">Discover Hira Mansha</span>
+            <h2 class="sec-heading">Crafting Exceptional Web Experiences</h2>
+            <p style="max-width: 680px; color: var(--text-muted); font-size: 16px;">
+                I am a Software Engineering Technology student at <strong>Punjab Tianjin University of Technology, Lahore (2023 – Present)</strong> and a Frontend Web Developer fluent in <strong>English</strong> and <strong>Urdu</strong>. My passion lies in transforming ideas into visually stunning and functional web applications.
+            </p>
+
+            <div class="cap-list">
+                <div class="cap-item">
+                    <h4><i class="fas fa-check-circle"></i> Creative Frontend</h4>
+                    <p>Collaborating to bring clean, accessible, and modern UI concepts to life with precision.</p>
+                </div>
+                <div class="cap-item">
+                    <h4><i class="fas fa-check-circle"></i> Problem-Solving Logic</h4>
+                    <p>Building practical JavaScript solutions like Digital Ledgers and interactive dashboards.</p>
+                </div>
+                <div class="cap-item">
+                    <h4><i class="fas fa-check-circle"></i> Continuous Learning</h4>
+                    <p>Leveling up from semantic HTML/CSS layouts to dynamic ES6+ web applications and Git workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Expertise Section (6-Card Grid from Video) -->
+    <section id="expertise" class="section">
+        <div class="container" style="text-align: center;">
+            <span class="sec-label">Capabilities</span>
+            <h2 class="sec-heading">My Expertise</h2>
+
+            <div class="expertise-grid" style="text-align: left;">
+                <div class="exp-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5 &amp; Semantic Web</h3>
+                    <p>Structuring clean, accessible, and SEO-optimized web pages following modern web standards.</p>
+                </div>
+
+                <div class="exp-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3, Grid &amp; Bootstrap</h3>
+                    <p>Designing fluid responsive layouts, smooth transitions, and modern component systems.</p>
+                </div>
+
+                <div class="exp-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript (ES6+) &amp; DOM</h3>
+                    <p>Developing interactive interfaces, state management, and LocalStorage browser applications.</p>
+                </div>
+
+                <div class="exp-card">
+                    <i class="fas fa-mobile-screen"></i>
+                    <h3>Responsive Web Design</h3>
+                    <p>Ensuring every website looks sharp and works seamlessly across mobile, tablet, and desktop.</p>
+                </div>
+
+                <div class="exp-card">
+                    <i class="fas fa-pen-nib"></i>
+                    <h3>UI/UX Visual Design</h3>
+                    <p>Applying clean typography, color theory, and intuitive layouts to boost user engagement.</p>
+                </div>
+
+                <div class="exp-card">
+                    <i class="fab fa-git-alt"></i>
+                    <h3>Git, GitHub &amp; Deployment</h3>
+                    <p>Managing repositories, version control workflows, and live deployments via GitHub Pages.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>"Learn &bull; Grow &bull; Build — Turning complex problems into simple, elegant digital experiences."</p>
+                <span>Hira Mansha &mdash; BS Software Engineering Technology, Lahore</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Green CTA Banner -->
+    <div class="container" id="contact">
+        <div class="cta-banner">
+            <h2>Let's Build Your Next Web Project</h2>
+            <p>Available for frontend development internships, freelance websites, and creative collaborations.</p>
+            <div class="cta-banner-btns">
+                <a href="mailto:hira.mansha99@gmail.com" class="btn-white">Email Me ↗</a>
+                <a href="https://github.com/hiramansha" target="_blank" class="btn-trans">View GitHub</a>
+            </div>
+        </div>
+
+        <footer class="contact-bar">
+            <div>© 2026 <strong>Hira Mansha</strong>. All rights reserved.</div>
+            <div class="contact-links">
+                <a href="mailto:hira.mansha99@gmail.com">hira.mansha99@gmail.com</a>
+                <a href="https://github.com/hiramansha" target="_blank">github.com/hiramansha</a>
+                <span>Lahore, Pakistan</span>
+            </div>
+        </footer>
     </div>
-</section>
 
+    <script>
+        // Expanding Accordion Cards Interaction
+        const accCards = document.querySelectorAll('.acc-card');
+        accCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                accCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+            card.addEventListener('click', () => {
+                accCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
 
-<!-- ================= FOOTER ================= -->
-<footer>
-    <div class="footer-motto">LEARN &bull; GROW &bull; BUILD</div>
-    <p>
-        © 2026 <span>Hira Mansha</span>. Crafted with modern web technologies.
-    </p>
-</footer>
-
-
-<!-- Scroll To Top Button -->
-<button id="scroll-top" aria-label="Scroll to top">
-    ↑
-</button>
-
-<script src="script.js"></script>
-
+        // Project Category Filter
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const projCards = document.querySelectorAll('.proj-card');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                projCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.cat.includes(filter)) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
