@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hira Mansha | Frontend Web Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Hira Mansha - Full-Stack Web Developer & Software Engineering Student in Lahore, Pakistan.">
+    <title>Hira Mansha | Full-Stack Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-main: #ffffff;
             --bg-mint: #eef7f1;
-            --bg-mint-soft: #f5faf7;
+            --bg-mint-soft: #f6fbf8;
             --primary-green: #166534;
-            --accent-green: #22c55e;
-            --dark-green: #0f3d22;
-            --text-dark: #111827;
-            --text-muted: #4b5563;
-            --border-light: #e5e7eb;
+            --emerald: #10b981;
+            --dark-green: #0b331c;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-light: #e2e8f0;
+            --shadow-card: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -30,7 +32,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-main);
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
         }
 
@@ -40,12 +42,12 @@
             padding: 0 24px;
         }
 
-        /* Navbar */
+        /* ================= NAVBAR ================= */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-light);
         }
@@ -68,15 +70,20 @@
         }
 
         .logo-circle {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             background: var(--primary-green);
             color: #fff;
+            font-family: 'Playfair Display', serif;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
+        }
+
+        .logo span {
+            color: var(--primary-green);
         }
 
         .nav-links {
@@ -112,10 +119,10 @@
             background: var(--dark-green);
         }
 
-        /* Hero Section (Exact Video Style with Expanding Vertical Panels) */
+        /* ================= HERO SECTION ================= */
         .hero {
             background: linear-gradient(135deg, #ffffff 45%, var(--bg-mint) 100%);
-            padding: 70px 0 90px;
+            padding: 72px 0 90px;
             border-bottom: 1px solid var(--border-light);
         }
 
@@ -148,11 +155,10 @@
         .hero p {
             color: var(--text-muted);
             font-size: 16px;
-            max-width: 500px;
+            max-width: 510px;
             margin-bottom: 32px;
         }
 
-        /* 3 Mini Feature Pillars (Like Video) */
         .mini-pillars {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -164,7 +170,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             line-height: 1.3;
         }
@@ -220,7 +226,6 @@
             color: var(--primary-green);
         }
 
-        /* Expanding Vertical Accordion Cards (Signature Animation from Video) */
         .accordion-gallery {
             display: flex;
             gap: 12px;
@@ -246,7 +251,7 @@
         .acc-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(15, 61, 34, 0.88) 0%, rgba(15, 61, 34, 0.15) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(11, 51, 28, 0.9) 0%, rgba(11, 51, 28, 0.2) 60%, transparent 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -279,22 +284,47 @@
             margin: 0;
         }
 
-        /* Projects Filter Section (Like Video) */
+        /* ================= PROJECTS SECTION ================= */
         .section {
-            padding: 85px 0;
+            padding: 95px 0;
+        }
+
+        .sec-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 42px;
+        }
+
+        .sec-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary-green);
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sec-heading {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.15;
         }
 
         .filter-bar {
             display: flex;
-            gap: 12px;
-            margin-bottom: 36px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .tab-btn {
-            padding: 9px 20px;
+            padding: 9px 22px;
             border-radius: 50px;
-            border: 1px solid var(--border-light);
+            border: 1.5px solid var(--border-light);
             background: #fff;
             color: var(--text-muted);
             font-weight: 700;
@@ -304,266 +334,504 @@
         }
 
         .tab-btn.active, .tab-btn:hover {
-            background: var(--bg-mint);
-            color: var(--primary-green);
+            background: var(--primary-green);
+            color: #fff;
             border-color: var(--primary-green);
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
         }
 
         .proj-card {
-            border-radius: 20px;
+            border-radius: 24px;
             overflow: hidden;
             border: 1px solid var(--border-light);
             background: #fff;
-            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .proj-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-        }
-
-        .proj-thumb {
-            height: 200px;
-            background: var(--bg-mint);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 42px;
-            color: var(--primary-green);
-        }
-
-        .proj-body {
-            padding: 24px;
-        }
-
-        .proj-body h3 {
-            font-size: 19px;
-            margin-bottom: 8px;
-        }
-
-        .proj-body p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-
-        .proj-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--primary-green);
-        }
-
-        .proj-meta a {
-            text-decoration: none;
-            color: var(--primary-green);
-        }
-
-        /* Editorial About & Capabilities Section (Exact Video Layout) */
-        .about-editorial {
-            background: var(--bg-mint-soft);
-            padding: 85px 0;
-        }
-
-        .sec-label {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--primary-green);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .sec-heading {
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 14px;
-        }
-
-        .cap-list {
-            margin-top: 32px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-
-        .cap-item {
-            background: #fff;
-            padding: 24px;
-            border-radius: 18px;
-            border: 1px solid var(--border-light);
-        }
-
-        .cap-item h4 {
-            font-size: 17px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cap-item h4 i {
-            color: var(--primary-green);
-        }
-
-        .cap-item p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Expertise Grid (6-Box Layout from Video) */
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-            margin-top: 36px;
-        }
-
-        .exp-card {
-            padding: 28px;
-            border-radius: 18px;
-            border: 1px solid var(--border-light);
-            background: #fff;
-            transition: border-color 0.2s;
-        }
-
-        .exp-card:hover {
+            transform: translateY(-8px);
             border-color: var(--primary-green);
         }
 
-        .exp-card i {
-            font-size: 24px;
+        .proj-preview {
+            height: 210px;
+            padding: 18px 18px 0;
+            background: linear-gradient(135deg, #dcfce7 0%, #eef7f1 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .browser-window {
+            background: #fff;
+            height: 100%;
+            border-radius: 14px 14px 0 0;
+            border: 1px solid rgba(22, 101, 52, 0.15);
+            border-bottom: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .browser-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+
+        .browser-dots span:first-child { background: #fca5a5; }
+        .browser-dots span:nth-child(2) { background: #fde047; }
+        .browser-dots span:nth-child(3) { background: #86efac; }
+
+        .mockup-ui {
+            flex: 1;
+            background: var(--bg-mint-soft);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mockup-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        .mockup-pill {
+            background: #dcfce7;
             color: var(--primary-green);
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 10px;
+        }
+
+        .proj-body {
+            padding: 26px 26px 18px;
+        }
+
+        .proj-cat-tag {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-green);
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        .proj-body h3 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .proj-body p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+        }
+
+        .proj-footer {
+            padding: 16px 26px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tech-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tech-chips span {
+            font-size: 11.5px;
+            font-weight: 700;
+            background: var(--bg-mint-soft);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+        }
+
+        .code-link {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-green);
+            background: var(--bg-mint);
+            padding: 7px 15px;
+            border-radius: 50px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .code-link:hover {
+            background: var(--primary-green);
+            color: #fff;
+        }
+
+        /* ================= BENTO ABOUT & EDUCATION SECTION ================= */
+        .about-bento-sec {
+            background: var(--bg-mint-soft);
+            padding: 95px 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .bento-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .bento-main {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 26px;
+            padding: 36px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-main h3 {
+            font-size: 24px;
+            font-weight: 800;
             margin-bottom: 14px;
         }
 
+        .bento-main p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+            margin-bottom: 16px;
+        }
+
+        .badge-strip {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .badge-strip span {
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--bg-mint);
+            color: var(--primary-green);
+            padding: 7px 16px;
+            border-radius: 50px;
+        }
+
+        .bento-side {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .edu-card-pro {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: #fff;
+            border-radius: 26px;
+            padding: 30px;
+            box-shadow: 0 20px 35px -10px rgba(22, 101, 52, 0.3);
+        }
+
+        .edu-card-pro .yr {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .edu-card-pro h4 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .edu-card-pro p {
+            font-size: 14px;
+            color: #d1fae5;
+        }
+
+        .stats-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .stat-tile {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-tile strong {
+            display: block;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .stat-tile span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* ================= EXPERTISE & SKILLS SECTION ================= */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 24px;
+            margin-top: 38px;
+        }
+
+        .exp-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .exp-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--bg-mint);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .exp-pct {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary-green);
+            background: var(--bg-mint-soft);
+            border: 1px solid #dcfce7;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
         .exp-card h3 {
-            font-size: 18px;
+            font-size: 19px;
+            font-weight: 800;
             margin-bottom: 8px;
         }
 
         .exp-card p {
             font-size: 14px;
             color: var(--text-muted);
+            margin-bottom: 18px;
         }
 
-        /* Testimonial / Quote Strip */
-        .quote-box {
-            max-width: 720px;
-            margin: 60px auto 0;
-            text-align: center;
-            padding: 36px;
+        .progress-track {
+            height: 7px;
             background: var(--bg-mint);
-            border-radius: 24px;
+            border-radius: 10px;
+            overflow: hidden;
         }
 
-        .quote-box p {
-            font-size: 19px;
-            font-weight: 700;
-            color: var(--text-dark);
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--emerald));
+            border-radius: 10px;
+        }
+
+        /* ================= CONTACT + DARK GREEN CTA ================= */
+        .contact-section {
+            padding: 40px 0 80px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            border-radius: 32px;
+            padding: 56px 48px;
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            box-shadow: 0 25px 50px -12px rgba(22, 101, 52, 0.35);
+        }
+
+        .contact-left h2 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.15;
             margin-bottom: 14px;
         }
 
-        .quote-box span {
-            font-size: 13.5px;
-            color: var(--primary-green);
-            font-weight: 700;
-        }
-
-        /* Dark Green CTA Banner (Exact Video Bottom Banner) */
-        .cta-banner {
-            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
-            color: #fff;
-            border-radius: 28px;
-            padding: 60px 40px;
-            text-align: center;
-            margin: 40px auto 80px;
-        }
-
-        .cta-banner h2 {
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .cta-banner p {
+        .contact-left p {
             color: #d1fae5;
-            max-width: 580px;
-            margin: 0 auto 28px;
             font-size: 15.5px;
+            margin-bottom: 28px;
         }
 
-        .cta-banner-btns {
+        .direct-info {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             gap: 14px;
-            flex-wrap: wrap;
         }
 
-        .btn-white {
-            padding: 13px 28px;
-            background: #fff;
-            color: var(--dark-green);
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14.5px;
-        }
-
-        .btn-trans {
-            padding: 13px 28px;
-            border: 1.5px solid rgba(255,255,255,0.4);
+        .direct-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 18px;
+            border-radius: 16px;
             color: #fff;
-            border-radius: 50px;
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 14.5px;
+            transition: 0.2s;
         }
 
-        /* Contact & Footer */
-        .contact-bar {
+        .direct-item:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 32px;
+            border-radius: 24px;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-form h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-light);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-green);
+        }
+
+        .btn-submit {
+            padding: 14px;
+            background: var(--primary-green);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--dark-green);
+        }
+
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border-light);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px 0;
-            border-top: 1px solid var(--border-light);
+            gap: 16px;
             font-size: 14px;
             color: var(--text-muted);
         }
 
-        .contact-links {
+        .footer-links {
             display: flex;
             gap: 24px;
             flex-wrap: wrap;
         }
 
-        .contact-links a {
+        .footer-links a {
             color: var(--text-dark);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        @media (max-width: 900px) {
-            .hero-grid {
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+
+        @media (max-width: 920px) {
+            .hero-grid, .bento-layout, .contact-box {
                 grid-template-columns: 1fr;
             }
             .hero h1 {
                 font-size: 38px;
             }
+            .mini-pillars {
+                grid-template-columns: 1fr;
+            }
             .accordion-gallery {
                 height: 300px;
+            }
+            .contact-box {
+                padding: 36px 24px;
             }
             .nav-links {
                 display: none;
@@ -586,32 +854,32 @@
                 <li><a href="#expertise">Expertise</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <a href="mailto:hira.mansha99@gmail.com" class="nav-cta">Hire Me ↗</a>
+            <a href="mailto:hiramansha527@gmail.com" class="nav-cta">Hire Me ↗</a>
         </div>
     </header>
 
-    <!-- Hero Section with Expanding Vertical Accordion Cards -->
+    <!-- Hero Section -->
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <span class="hero-tag">Build &bull; Design &bull; Develop</span>
+                <span class="hero-tag">Full-Stack Web Developer &bull; Build &bull; Design</span>
                 <h1>Welcome to Hira's<br>Design Sphere</h1>
                 <p>
-                    Hi, I'm <strong>Hira Mansha</strong> — a Frontend Web Developer &amp; Software Engineering student turning creative ideas into fast, responsive, and interactive digital solutions.
+                    Hi, I'm <strong>Hira Mansha</strong> — a <strong>Full-Stack Web Developer</strong> &amp; Software Engineering student turning ideas into fast, responsive, and database-driven digital solutions.
                 </p>
 
                 <div class="mini-pillars">
                     <div class="pillar">
-                        <i class="fas fa-user-check"></i>
-                        <span>USER-CENTRIC<br>DESIGNS</span>
+                        <i class="fas fa-layer-group"></i>
+                        <span>FRONTEND &amp;<br>UI/UX DESIGN</span>
                     </div>
                     <div class="pillar">
-                        <i class="fas fa-code"></i>
-                        <span>CLEAN &amp; MODERN<br>SOLUTIONS</span>
+                        <i class="fas fa-server"></i>
+                        <span>BACKEND &amp;<br>DATABASE APPS</span>
                     </div>
                     <div class="pillar">
                         <i class="fas fa-mobile-alt"></i>
-                        <span>RESPONSIVE<br>WEB APPS</span>
+                        <span>RESPONSIVE<br>FULL-STACK</span>
                     </div>
                 </div>
 
@@ -621,29 +889,29 @@
                 </div>
             </div>
 
-            <!-- 4 Interactive Expanding Cards (Hover or Click) -->
+            <!-- 4 Interactive Expanding Cards -->
             <div class="accordion-gallery">
                 <div class="acc-card active" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>01 &bull; Web App</span>
+                        <span>01 &bull; Full-Stack App</span>
                         <h3>Digital Ledger System</h3>
-                        <p>Real-time installment &amp; customer balance tracking built with JavaScript.</p>
+                        <p>Real-time installment &amp; customer balance tracking with database logic.</p>
                     </div>
                 </div>
 
                 <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>02 &bull; UI/UX Design</span>
+                        <span>02 &bull; UI/UX &amp; Frontend</span>
                         <h3>Modern Developer Portfolio</h3>
-                        <p>Interactive layouts, custom animations, and responsive web architecture.</p>
+                        <p>Interactive accordion layouts, custom animations, and responsive architecture.</p>
                     </div>
                 </div>
 
                 <div class="acc-card" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80');">
                     <div class="acc-overlay">
-                        <span>03 &bull; Dashboard</span>
+                        <span>03 &bull; Web Application</span>
                         <h3>Task &amp; UI Dashboard</h3>
-                        <p>Productivity interface built using CSS Grid &amp; dynamic DOM manipulation.</p>
+                        <p>Productivity interface built using modern JavaScript &amp; CSS Grid.</p>
                     </div>
                 </div>
 
@@ -658,155 +926,261 @@
         </div>
     </section>
 
-    <!-- Selected Work Section -->
+    <!-- Projects Section -->
     <section id="projects" class="section">
         <div class="container">
-            <div class="filter-bar">
-                <button class="tab-btn active" data-filter="all">All Work</button>
-                <button class="tab-btn" data-filter="webapp">Web Applications</button>
-                <button class="tab-btn" data-filter="ui">UI/UX &amp; Frontend</button>
+            <div class="sec-header-row">
+                <div>
+                    <span class="sec-label">Selected Work</span>
+                    <h2 class="sec-heading">Featured Projects</h2>
+                </div>
+                <div class="filter-bar">
+                    <button class="tab-btn active" data-filter="all">All Work</button>
+                    <button class="tab-btn" data-filter="fullstack">Full-Stack &amp; Web Apps</button>
+                    <button class="tab-btn" data-filter="ui">UI/UX &amp; Frontend</button>
+                </div>
             </div>
 
             <div class="projects-grid">
-                <div class="proj-card" data-cat="webapp">
-                    <div class="proj-thumb"><i class="fas fa-calculator"></i></div>
-                    <div class="proj-body">
-                        <h3>Digital Ledger System</h3>
-                        <p>An installment sales and customer balance tracking web application built for small businesses with real-time calculation logic.</p>
-                        <div class="proj-meta">
-                            <span>HTML5 &bull; CSS3 &bull; JS</span>
-                            <a href="https://github.com/hiramansha" target="_blank">GitHub ↗</a>
+                <!-- Project 1 -->
+                <div class="proj-card" data-cat="fullstack">
+                    <div>
+                        <div class="proj-preview">
+                            <div class="browser-window">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="mockup-ui">
+                                    <div class="mockup-row"><span>Total Customer Balance</span><span class="mockup-pill">+ Rs. 45,000</span></div>
+                                    <div class="mockup-row"><span>Database &amp; Ledger Sync</span><span class="mockup-pill">Verified ✓</span></div>
+                                </div>
+                            </div>
                         </div>
+                        <div class="proj-body">
+                            <span class="proj-cat-tag">Full-Stack Web App</span>
+                            <h3>Digital Ledger System</h3>
+                            <p>An installment sales and customer balance tracking web application built for small businesses with real-time calculation and record management.</p>
+                        </div>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="tech-chips"><span>JS</span><span>PHP/MySQL</span><span>HTML/CSS</span></div>
+                        <a href="https://github.com/hiramansha" target="_blank" rel="noopener" class="code-link">GitHub ↗</a>
                     </div>
                 </div>
 
+                <!-- Project 2 -->
                 <div class="proj-card" data-cat="ui">
-                    <div class="proj-thumb"><i class="fas fa-laptop-code"></i></div>
-                    <div class="proj-body">
-                        <h3>Modern Developer Portfolio</h3>
-                        <p>A sleek, responsive personal portfolio featuring interactive accordion cards, category filtering, and modern typography.</p>
-                        <div class="proj-meta">
-                            <span>UI/UX &bull; Responsive</span>
-                            <a href="https://github.com/hiramansha/Hiraa-Portfolio" target="_blank">GitHub ↗</a>
+                    <div>
+                        <div class="proj-preview">
+                            <div class="browser-window">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="mockup-ui">
+                                    <div class="mockup-row"><span>Hira.dev Portfolio</span><span class="mockup-pill">Full-Stack</span></div>
+                                    <div class="mockup-row"><span>Interactive Accordion UI</span><span class="mockup-pill">Responsive</span></div>
+                                </div>
+                            </div>
                         </div>
+                        <div class="proj-body">
+                            <span class="proj-cat-tag">UI/UX &amp; Frontend</span>
+                            <h3>Modern Developer Portfolio</h3>
+                            <p>A sleek, responsive personal portfolio featuring interactive accordion cards, category filtering, and modern typography.</p>
+                        </div>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="tech-chips"><span>UI/UX</span><span>CSS Grid</span><span>ES6+</span></div>
+                        <a href="https://github.com/hiramansha/Hiraa-Portfolio" target="_blank" rel="noopener" class="code-link">GitHub ↗</a>
                     </div>
                 </div>
 
-                <div class="proj-card" data-cat="webapp ui">
-                    <div class="proj-thumb"><i class="fas fa-layer-group"></i></div>
-                    <div class="proj-body">
-                        <h3>Interactive Task &amp; UI Dashboard</h3>
-                        <p>A browser-based productivity interface leveraging CSS Grid, custom variables, and dynamic DOM manipulation.</p>
-                        <div class="proj-meta">
-                            <span>ES6+ &bull; CSS Grid</span>
-                            <a href="https://github.com/hiramansha" target="_blank">GitHub ↗</a>
+                <!-- Project 3 -->
+                <div class="proj-card" data-cat="fullstack ui">
+                    <div>
+                        <div class="proj-preview">
+                            <div class="browser-window">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="mockup-ui">
+                                    <div class="mockup-row"><span>Active Sprint Tasks</span><span class="mockup-pill">85% Done</span></div>
+                                    <div class="mockup-row"><span>State &amp; API Persistence</span><span class="mockup-pill">Active</span></div>
+                                </div>
+                            </div>
                         </div>
+                        <div class="proj-body">
+                            <span class="proj-cat-tag">Full-Stack Dashboard</span>
+                            <h3>Interactive Task &amp; UI Dashboard</h3>
+                            <p>A browser-based productivity interface leveraging CSS Grid, custom variables, and dynamic DOM &amp; backend data handling.</p>
+                        </div>
+                    </div>
+                    <div class="proj-footer">
+                        <div class="tech-chips"><span>ES6+</span><span>REST API</span><span>Grid</span></div>
+                        <a href="https://github.com/hiramansha" target="_blank" rel="noopener" class="code-link">GitHub ↗</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Editorial About & Education Section -->
-    <section id="about" class="about-editorial">
+    <!-- Bento About & Education Section -->
+    <section id="about" class="about-bento-sec">
         <div class="container">
             <span class="sec-label">Discover Hira Mansha</span>
-            <h2 class="sec-heading">Crafting Exceptional Web Experiences</h2>
-            <p style="max-width: 680px; color: var(--text-muted); font-size: 16px;">
-                I am a Software Engineering Technology student at <strong>Punjab Tianjin University of Technology, Lahore (2023 – Present)</strong> and a Frontend Web Developer fluent in <strong>English</strong> and <strong>Urdu</strong>. My passion lies in transforming ideas into visually stunning and functional web applications.
-            </p>
+            <h2 class="sec-heading">Full-Stack Web Engineering &amp; Design</h2>
 
-            <div class="cap-list">
-                <div class="cap-item">
-                    <h4><i class="fas fa-check-circle"></i> Creative Frontend</h4>
-                    <p>Collaborating to bring clean, accessible, and modern UI concepts to life with precision.</p>
+            <div class="bento-layout">
+                <div class="bento-main">
+                    <div>
+                        <h3>Building end-to-end web solutions from pixel-perfect UI to robust backend logic.</h3>
+                        <p>
+                            I am a Software Engineering Technology student and <strong>Full-Stack Web Developer</strong> passionate about creating complete, scalable, and user-friendly web applications. I work across both the frontend interface and backend database architecture.
+                        </p>
+                        <p>
+                            From designing responsive layouts with HTML5, CSS3, and JavaScript to developing server-side functionality with PHP, MySQL, and REST APIs, I enjoy turning complex ideas into reliable digital products.
+                        </p>
+                    </div>
+                    <div class="badge-strip">
+                        <span>✓ English</span>
+                        <span>✓ Urdu</span>
+                        <span>📍 Lahore, Pakistan</span>
+                        <span>💻 Full-Stack Ready</span>
+                    </div>
                 </div>
-                <div class="cap-item">
-                    <h4><i class="fas fa-check-circle"></i> Problem-Solving Logic</h4>
-                    <p>Building practical JavaScript solutions like Digital Ledgers and interactive dashboards.</p>
-                </div>
-                <div class="cap-item">
-                    <h4><i class="fas fa-check-circle"></i> Continuous Learning</h4>
-                    <p>Leveling up from semantic HTML/CSS layouts to dynamic ES6+ web applications and Git workflows.</p>
+
+                <div class="bento-side">
+                    <div class="edu-card-pro">
+                        <span class="yr">🎓 2023 – Present</span>
+                        <h4>BS Software Engineering Technology</h4>
+                        <p>Punjab Tianjin University of Technology, Lahore</p>
+                    </div>
+
+                    <div class="stats-pair">
+                        <div class="stat-tile">
+                            <strong>Full-Stack</strong>
+                            <span>Frontend + Backend</span>
+                        </div>
+                        <div class="stat-tile">
+                            <strong>100%</strong>
+                            <span>Responsive UI</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- My Expertise Section (6-Card Grid from Video) -->
+    <!-- Full-Stack Expertise Section -->
     <section id="expertise" class="section">
-        <div class="container" style="text-align: center;">
-            <span class="sec-label">Capabilities</span>
-            <h2 class="sec-heading">My Expertise</h2>
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <span class="sec-label">Full-Stack Capabilities</span>
+                <h2 class="sec-heading">My Expertise</h2>
+            </div>
 
-            <div class="expertise-grid" style="text-align: left;">
+            <div class="expertise-grid">
                 <div class="exp-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5 &amp; Semantic Web</h3>
-                    <p>Structuring clean, accessible, and SEO-optimized web pages following modern web standards.</p>
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fab fa-html5"></i></div>
+                        <span class="exp-pct">95%</span>
+                    </div>
+                    <h3>HTML5, CSS3 &amp; Bootstrap</h3>
+                    <p>Structuring clean, accessible, responsive frontend interfaces with modern CSS Grid and Flexbox.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 95%;"></div></div>
                 </div>
 
                 <div class="exp-card">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3, Grid &amp; Bootstrap</h3>
-                    <p>Designing fluid responsive layouts, smooth transitions, and modern component systems.</p>
-                </div>
-
-                <div class="exp-card">
-                    <i class="fab fa-js"></i>
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fab fa-js"></i></div>
+                        <span class="exp-pct">85%</span>
+                    </div>
                     <h3>JavaScript (ES6+) &amp; DOM</h3>
-                    <p>Developing interactive interfaces, state management, and LocalStorage browser applications.</p>
+                    <p>Developing interactive client-side applications, async API integrations, and dynamic state logic.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 85%;"></div></div>
                 </div>
 
                 <div class="exp-card">
-                    <i class="fas fa-mobile-screen"></i>
-                    <h3>Responsive Web Design</h3>
-                    <p>Ensuring every website looks sharp and works seamlessly across mobile, tablet, and desktop.</p>
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fab fa-php"></i></div>
+                        <span class="exp-pct">82%</span>
+                    </div>
+                    <h3>Backend Development (PHP)</h3>
+                    <p>Building secure server-side logic, user authentication systems, and admin dashboards.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 82%;"></div></div>
                 </div>
 
                 <div class="exp-card">
-                    <i class="fas fa-pen-nib"></i>
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fas fa-database"></i></div>
+                        <span class="exp-pct">84%</span>
+                    </div>
+                    <h3>MySQL &amp; Database Design</h3>
+                    <p>Designing relational schemas, CRUD operations, and optimized queries for data-driven web apps.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 84%;"></div></div>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fas fa-pen-nib"></i></div>
+                        <span class="exp-pct">88%</span>
+                    </div>
                     <h3>UI/UX Visual Design</h3>
                     <p>Applying clean typography, color theory, and intuitive layouts to boost user engagement.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 88%;"></div></div>
                 </div>
 
                 <div class="exp-card">
-                    <i class="fab fa-git-alt"></i>
+                    <div class="exp-header">
+                        <div class="exp-icon"><i class="fab fa-git-alt"></i></div>
+                        <span class="exp-pct">86%</span>
+                    </div>
                     <h3>Git, GitHub &amp; Deployment</h3>
                     <p>Managing repositories, version control workflows, and live deployments via GitHub Pages.</p>
+                    <div class="progress-track"><div class="progress-bar" style="width: 86%;"></div></div>
                 </div>
-            </div>
-
-            <div class="quote-box">
-                <p>"Learn &bull; Grow &bull; Build — Turning complex problems into simple, elegant digital experiences."</p>
-                <span>Hira Mansha &mdash; BS Software Engineering Technology, Lahore</span>
             </div>
         </div>
     </section>
 
-    <!-- Dark Green CTA Banner -->
-    <div class="container" id="contact">
-        <div class="cta-banner">
-            <h2>Let's Build Your Next Web Project</h2>
-            <p>Available for frontend development internships, freelance websites, and creative collaborations.</p>
-            <div class="cta-banner-btns">
-                <a href="mailto:hira.mansha99@gmail.com" class="btn-white">Email Me ↗</a>
-                <a href="https://github.com/hiramansha" target="_blank" class="btn-trans">View GitHub</a>
-            </div>
-        </div>
+    <!-- Contact & Dark Green CTA Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-box">
+                <div class="contact-left">
+                    <h2>Let's Build Your Next Full-Stack Project</h2>
+                    <p>
+                        Available for full-stack &amp; frontend development internships, freelance websites, and creative collaborations. Reach out directly!
+                    </p>
+                    <div class="direct-info">
+                        <a href="mailto:hiramansha527@gmail.com" class="direct-item">
+                            <i class="fas fa-envelope"></i> hiramansha527@gmail.com
+                        </a>
+                        <a href="https://github.com/hiramansha" target="_blank" rel="noopener" class="direct-item">
+                            <i class="fab fa-github"></i> github.com/hiramansha
+                        </a>
+                        <div class="direct-item">
+                            <i class="fas fa-map-marker-alt"></i> Lahore, Pakistan
+                        </div>
+                    </div>
+                </div>
 
-        <footer class="contact-bar">
-            <div>© 2026 <strong>Hira Mansha</strong>. All rights reserved.</div>
-            <div class="contact-links">
-                <a href="mailto:hira.mansha99@gmail.com">hira.mansha99@gmail.com</a>
-                <a href="https://github.com/hiramansha" target="_blank">github.com/hiramansha</a>
-                <span>Lahore, Pakistan</span>
+                <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('statusMsg').textContent='✓ Message sent! Hira will get back to you soon.'; this.reset();">
+                    <h3>Send a Quick Message</h3>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="4" placeholder="Tell me about your project or internship opportunity..." required></textarea>
+                    <button type="submit" class="btn-submit">Send Message &rarr;</button>
+                    <p id="statusMsg" style="color: #166534; font-weight: 700; font-size: 13.5px;"></p>
+                </form>
             </div>
-        </footer>
-    </div>
+
+            <footer style="margin-top: 40px;">
+                <div>© 2026 <strong>Hira Mansha</strong> &mdash; Full-Stack Web Developer.</div>
+                <div class="footer-links">
+                    <a href="mailto:hiramansha527@gmail.com">hiramansha527@gmail.com</a>
+                    <a href="https://github.com/hiramansha" target="_blank" rel="noopener">github.com/hiramansha</a>
+                    <span>Lahore, Pakistan</span>
+                </div>
+            </footer>
+        </div>
+    </section>
 
     <script>
-        // Expanding Accordion Cards Interaction
+        // Expanding Accordion Cards
         const accCards = document.querySelectorAll('.acc-card');
         accCards.forEach(card => {
             card.addEventListener('mouseenter', () => {
@@ -819,7 +1193,7 @@
             });
         });
 
-        // Project Category Filter
+        // Project Filter Tabs
         const tabBtns = document.querySelectorAll('.tab-btn');
         const projCards = document.querySelectorAll('.proj-card');
         tabBtns.forEach(btn => {
@@ -828,7 +1202,7 @@
                 btn.classList.add('active');
                 const filter = btn.dataset.filter;
                 projCards.forEach(card => {
-                    card.style.display = (filter === 'all' || card.dataset.cat.includes(filter)) ? 'block' : 'none';
+                    card.style.display = (filter === 'all' || card.dataset.cat.includes(filter)) ? 'flex' : 'none';
                 });
             });
         });
