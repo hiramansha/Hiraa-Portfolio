@@ -1,37 +1,48 @@
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
-};
+export default async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-export async function onRequestOptions() {
-  return new Response(null, { headers: corsHeaders });
-}
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
 
-export async function onRequestPost(context) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
   try {
-    const { name, email, message } = await context.request.json();
-
+    const { name, email, message } = req.body || {};
     if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: "All fields are required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" }
-      });
+      return res.status(400).json({ error: "All fields are required" });
     }
 
-    await context.env.DB.prepare(
-      "INSERT INTO messages (name, email, message, created_at) VALUES (?, ?, ?, datetime('now'))"
-    )
-      .bind(name, email, message)
-      .run();
+    const accountId = "d567def7d1f22fa2f99a7ad9fc480577";
+    const databaseId = process.env.D1_DATABASE_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
-    return new Response(JSON.stringify({ success: true }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    const cfRes = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${databaseId}/query`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          sql: "INSERT INTO messages (name, email, message, created_at) VALUES (?, ?, ?, datetime('now'))",
+          params: [name, email, message]
+        })
+      }
+    );
+
+    const cfData = await cfRes.json();
+    if (!cfData.success) {
+      return res.status(500).json({ error: cfData.errors?.[0]?.message || "D1 query failed" });
+    }
+
+    return res.status(200).json({ success: true });
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
+    return res.status(500).json({ error: err.message });
   }
 }
