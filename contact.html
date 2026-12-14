@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Hira.dev</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+  <title>Contact | Hira Mansha</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="cursor-spotlight"></div>
-  <div class="aurora-blob blob-1"></div>
-  <div class="aurora-blob blob-2"></div>
+  <div id="scrollBar"></div>
 
   <header>
     <div class="nav-wrap">
@@ -24,8 +21,8 @@
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle"><i class="fas fa-sun" id="themeIcon"></i></button>
-        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
+        <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> Resume</a>
         <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
       </div>
     </div>
@@ -33,53 +30,56 @@
 
   <main class="page-section">
     <div class="container">
-      <div class="page-header">
-        <span class="page-kicker">// Get In Touch</span>
+      <div class="page-header anim-1">
+        <span class="page-kicker">Get In Touch</span>
         <h1 class="page-heading">Let's <span class="grad-text">Connect</span></h1>
       </div>
 
       <div class="grid-2">
-        <div class="glass-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+        <div class="glass-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
           <div>
-            <h3 style="font-size:22px;margin-bottom:10px;">Hire or Collaborate</h3>
-            <p style="color:var(--text-muted);font-size:14.5px;margin-bottom:22px;">
-              Available for Full-Stack &amp; Frontend internships, freelance web projects, and software engineering opportunities in Lahore or Remote.
+            <h3 style="font-size:21px;margin-bottom:10px;">Available for Opportunities</h3>
+            <p style="color:var(--muted);font-size:14.5px;">
+              Looking for Full-Stack or Frontend Web Developer internships, junior software engineering roles, or freelance web projects in Lahore or Remote.
             </p>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="btn-glass" style="justify-content:space-between;cursor:pointer;" onclick="navigator.clipboard.writeText('hiramansha527@gmail.com');this.querySelector('span').textContent='Copied ✓';">
-              <div><i class="fas fa-envelope" style="color:var(--accent-2);margin-right:8px;"></i> hiramansha527@gmail.com</div>
+            <div class="btn-glass" style="justify-content:space-between;cursor:pointer;" onclick="navigator.clipboard.writeText('hiramansha527@gmail.com'); showToast('Email copied to clipboard!');">
+              <span><i class="fas fa-envelope" style="color:var(--accent);margin-right:8px;"></i> hiramansha527@gmail.com</span>
               <span class="tag-pill">Copy</span>
             </div>
-            <a href="https://github.com/hiramansha" target="_blank" class="btn-glass" style="justify-content:space-between;">
-              <div><i class="fab fa-github" style="color:#a855f7;margin-right:8px;"></i> github.com/hiramansha</div>
+            <a href="https://github.com/hiramansha/Hiraa-Portfolio/issues" target="_blank" class="btn-glass" style="justify-content:space-between;">
+              <span><i class="fab fa-github" style="color:var(--accent);margin-right:8px;"></i> github.com/hiramansha</span>
               <span>↗</span>
             </a>
-            <div class="btn-glass">
-              <i class="fas fa-map-marker-alt" style="color:var(--accent-2);margin-right:8px;"></i> Lahore, Pakistan
+            <div class="btn-glass" style="cursor:default;">
+              <span><i class="fas fa-map-marker-alt" style="color:var(--accent);margin-right:8px;"></i> Lahore, Pakistan</span>
             </div>
           </div>
         </div>
 
         <form class="glass-panel form-stack" id="contactForm">
-          <h3 style="font-size:20px;">Send a Quick Message</h3>
+          <h3 style="font-size:20px;">Send a Direct Message</h3>
           <input type="text" id="senderName" class="input-box" placeholder="Your Name" required />
           <input type="email" id="senderEmail" class="input-box" placeholder="Your Email" required />
-          <textarea rows="4" id="senderMessage" class="input-box" placeholder="Tell me about your project or internship..." required></textarea>
+          <textarea rows="4" id="senderMessage" class="input-box" placeholder="Tell me about your project or internship role..." required></textarea>
           <button type="submit" id="submitBtn" class="btn-primary-glow" style="border:none;justify-content:center;cursor:pointer;">Send Message &rarr;</button>
-          <p id="statusMsg" style="font-size:13.5px;font-weight:700;"></p>
+          <p id="statusMsg" style="font-size:13.5px;font-weight:600;"></p>
         </form>
       </div>
     </div>
   </main>
 
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
   <footer>
     <div class="container footer-row">
       <span>© 2026 <strong>Hira Mansha</strong> — Full-Stack Web Developer</span>
-      <span><a href="index.html" style="color:var(--accent-2);text-decoration:none;">&larr; Back to Home</a></span>
+      <span><a href="index.html" style="color:var(--accent);text-decoration:none;">&larr; Back to Home</a></span>
     </div>
   </footer>
 
+  <div id="toastBox">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
