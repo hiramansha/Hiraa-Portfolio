@@ -23,7 +23,7 @@ if (mobileBtn && navLinks) {
   mobileBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
 }
 
-// 3. Typing Role Animation (Home Page)
+// 3. Typing Role Animation
 const typedEl = document.getElementById('typedRole');
 if (typedEl) {
   const roles = [
@@ -44,7 +44,39 @@ if (typedEl) {
   typeLoop();
 }
 
-// 4. Category Filter Tabs (Projects Page)
+// 4. Scroll Reveal + Animated Skill Bars + Scroll Progress Bar
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const bar = entry.target.querySelector('.bar-fill');
+      if (bar && bar.dataset.width) {
+        bar.style.width = bar.dataset.width;
+      }
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .glass-panel').forEach(el => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+});
+
+const headerEl = document.querySelector('header');
+const scrollBar = document.getElementById('scrollBar');
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollBar && dh > 0) scrollBar.style.width = (st / dh) * 100 + '%';
+  if (headerEl) headerEl.classList.toggle('scrolled', st > 20);
+  if (backBtn) backBtn.classList.toggle('show', st > 350);
+});
+if (backBtn) {
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// 5. Category Filter Tabs (Projects Page)
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -56,7 +88,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-// 5. Project Screenshot Preview Modal
+// 6. Project Screenshot Preview Modal
 function openProjectModal(title, imgSrc, desc, liveUrl, codeUrl) {
   document.getElementById('modalTitle').textContent = title;
   const img = document.getElementById('modalImg');
@@ -74,7 +106,7 @@ function closeProjectModal() {
   document.getElementById('projectModal').classList.remove('open');
 }
 
-// 6. Toast Notification Helper
+// 7. Toast Notification Helper
 function showToast(msg) {
   const t = document.getElementById('toastBox');
   if (!t) return;
@@ -83,7 +115,7 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-// 7. Contact Form Submission -> /api/contact (Cloudflare D1 Database)
+// 8. Contact Form Submission -> /api/contact (Cloudflare D1 Database)
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', async function (e) {
