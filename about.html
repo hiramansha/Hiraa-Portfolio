@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About | Hira.dev</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+  <title>About | Hira Mansha</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="cursor-spotlight"></div>
-  <div class="aurora-blob blob-1"></div>
-  <div class="aurora-blob blob-2"></div>
+  <div id="scrollBar"></div>
 
   <header>
     <div class="nav-wrap">
@@ -24,8 +21,8 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle"><i class="fas fa-sun" id="themeIcon"></i></button>
-        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
+        <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> Resume</a>
         <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
       </div>
     </div>
@@ -33,56 +30,81 @@
 
   <main class="page-section">
     <div class="container">
-      <div class="page-header">
-        <span class="page-kicker">// Discover Hira Mansha</span>
-        <h1 class="page-heading">About &amp; <span class="grad-text">Education</span></h1>
+      <div class="page-header anim-1">
+        <span class="page-kicker">Background &amp; Journey</span>
+        <h1 class="page-heading">About <span class="grad-text">Hira Mansha</span></h1>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom: 40px;">
+        <!-- Bio & Languages -->
         <div class="glass-panel">
-          <h3 style="font-size:22px;margin-bottom:14px;">Full-Stack Web Engineering &amp; Design</h3>
-          <p style="color:var(--text-muted);margin-bottom:14px;line-height:1.75;">
-            I am <strong>Hira Mansha</strong>, a Software Engineering Technology student and Full-Stack Web Developer based in <strong>Lahore, Pakistan</strong>. I build complete, responsive, and database-driven web applications from clean frontend interfaces to reliable backend systems.
+          <h3 style="font-size:21px;margin-bottom:14px;">Full-Stack Web Developer &amp; SE Student</h3>
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px;">
+            I am <strong>Hira Mansha</strong>, a BS Software Engineering Technology student based in <strong>Lahore, Pakistan</strong>. I build fast, responsive, and database-driven web applications from clean user interfaces to structured backend APIs.
           </p>
-          <p style="color:var(--text-muted);margin-bottom:18px;line-height:1.75;">
-            From creating e-commerce storefronts and real-estate platforms to integrating REST APIs and SQL databases, I focus on clean code, performance, and modern UI/UX design.
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:18px;">
+            I have built and deployed 5+ live web projects including e-commerce storefronts, real-estate platforms, REST API integrations, and serverless full-stack apps.
           </p>
           <div>
-            <span class="tag-pill">✓ English</span>
-            <span class="tag-pill">✓ Urdu</span>
             <span class="tag-pill">📍 Lahore, Pakistan</span>
+            <span class="tag-pill">✓ English &amp; Urdu</span>
             <span class="tag-pill">💻 Open to Internships</span>
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:20px;">
-          <div class="glass-panel" style="background:linear-gradient(135deg, rgba(79,70,229,0.24), rgba(6,182,212,0.18));">
-            <span class="tag-pill" style="margin-bottom:10px;">🎓 2023 – Present</span>
-            <h3 style="font-size:20px;margin-bottom:6px;">BS Software Engineering Technology</h3>
-            <p style="color:var(--text-muted);font-size:14.5px;">Punjab Tianjin University of Technology (PTUT), Lahore</p>
+        <!-- Education & Project Experience Timeline -->
+        <div class="glass-panel">
+          <h3 style="font-size:21px;margin-bottom:18px;">Education &amp; Experience</h3>
+
+          <div class="timeline-item">
+            <span class="page-kicker" style="margin-bottom:2px;">2023 – Present</span>
+            <h4 style="font-size:16.5px;">BS Software Engineering Technology</h4>
+            <p style="color:var(--muted);font-size:13.5px;">Punjab Tianjin University of Technology (PTUT), Lahore</p>
           </div>
-          <div class="grid-2">
-            <div class="glass-panel" style="text-align:center;">
-              <h2 class="grad-text" style="font-size:32px;">5+ Live</h2>
-              <p style="color:var(--text-muted);font-size:13.5px;">Deployed Web Projects</p>
-            </div>
-            <div class="glass-panel" style="text-align:center;">
-              <h2 class="grad-text" style="font-size:32px;">Full-Stack</h2>
-              <p style="color:var(--text-muted);font-size:13.5px;">Frontend + Backend + SQL</p>
-            </div>
+
+          <div class="timeline-item" style="margin-bottom:0;">
+            <span class="page-kicker" style="margin-bottom:2px;">2024 – Present</span>
+            <h4 style="font-size:16.5px;">Independent Full-Stack Web Developer</h4>
+            <p style="color:var(--muted);font-size:13.5px;">Designed, built, and deployed 5+ live web applications using HTML5, CSS3, JavaScript, PHP, MySQL &amp; Vercel.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- How I Work / Development Process -->
+      <div class="page-header reveal">
+        <span class="page-kicker">Workflow</span>
+        <h2 class="page-heading" style="font-size:28px;">How I Build Projects</h2>
+      </div>
+      <div class="grid-3">
+        <div class="glass-panel">
+          <strong style="color:var(--accent);font-size:14px;">01. Plan &amp; Wireframe</strong>
+          <h3 style="font-size:17px;margin:6px 0;">Clean Structure First</h3>
+          <p style="color:var(--muted);font-size:13.5px;">Mapping user flows, responsive grid layouts, and database tables before writing code.</p>
+        </div>
+        <div class="glass-panel">
+          <strong style="color:var(--accent);font-size:14px;">02. Build Frontend &amp; API</strong>
+          <h3 style="font-size:17px;margin:6px 0;">Full-Stack Implementation</h3>
+          <p style="color:var(--muted);font-size:13.5px;">Writing modular HTML/CSS/JS interfaces connected to PHP, MySQL, or serverless REST endpoints.</p>
+        </div>
+        <div class="glass-panel">
+          <strong style="color:var(--accent);font-size:14px;">03. Test &amp; Deploy Live</strong>
+          <h3 style="font-size:17px;margin:6px 0;">Production Hosting</h3>
+          <p style="color:var(--muted);font-size:13.5px;">Cross-device responsiveness testing and CI/CD deployment via GitHub and Vercel.</p>
         </div>
       </div>
     </div>
   </main>
 
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
   <footer>
     <div class="container footer-row">
       <span>© 2026 <strong>Hira Mansha</strong> — Full-Stack Web Developer</span>
-      <span><a href="skills.html" style="color:var(--accent-2);text-decoration:none;">Next: My Skills &rarr;</a></span>
+      <span><a href="skills.html" style="color:var(--accent);text-decoration:none;">Next: Technical Skills &rarr;</a></span>
     </div>
   </footer>
 
+  <div id="toastBox">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
