@@ -35,23 +35,23 @@
       <div class="page-header center">
         <span class="kicker-pill">home / projects</span>
         <h1 class="page-heading">My <span class="grad-text">Projects</span></h1>
-        <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">Web applications, software engineering systems, and AI-powered educational media built by Hira Mansha.</p>
+        <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">Responsive web applications, REST API integrations, and full-stack projects built by Hira Mansha.</p>
       </div>
 
       <!-- Filter Tabs -->
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px;">
-        <button class="btn-glass filter-btn active" data-filter="all" style="padding:9px 18px;cursor:pointer;">All Projects (7)</button>
-        <button class="btn-glass filter-btn" data-filter="web" style="padding:9px 18px;cursor:pointer;">Web Apps (5)</button>
-        <button class="btn-glass filter-btn" data-filter="software" style="padding:9px 18px;cursor:pointer;">Software &amp; AI (2)</button>
+        <button class="btn-glass filter-btn active" data-filter="all" style="padding:9px 18px;cursor:pointer;">All Projects (5)</button>
+        <button class="btn-glass filter-btn" data-filter="frontend" style="padding:9px 18px;cursor:pointer;">Frontend &amp; UI (3)</button>
+        <button class="btn-glass filter-btn" data-filter="api" style="padding:9px 18px;cursor:pointer;">APIs &amp; Full-Stack (2)</button>
       </div>
 
       <div class="grid-3">
         <!-- 1. Online Gift Store / HiraShoporaa -->
-        <div class="glass-panel project-item" data-cat="web">
+        <div class="glass-panel project-item" data-cat="frontend">
           <div class="project-thumb" onclick="openProjectModal('Online Gift Store (HiraShoporaa)', 'images/shoporaa.png', 'Web-based online gift store to display and manage products with category filtering, responsive layout, and shopping cart state.', 'https://hiramansha.github.io/HiraShoporaa/', 'https://github.com/hiramansha/HiraShoporaa')">
             <img src="images/shoporaa.png" alt="Online Gift Store" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80'" />
           </div>
-          <span class="kicker-pill">WEB DEVELOPMENT</span>
+          <span class="kicker-pill">E-COMMERCE</span>
           <h3 style="font-size:18px;margin-bottom:6px;">Online Gift Store (HiraShoporaa)</h3>
           <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Web-based online gift store featuring product listings, category browsing, and responsive UI.</p>
           <div style="margin-bottom:14px;"><span class="tag-pill">HTML5</span><span class="tag-pill">CSS3</span><span class="tag-pill">JavaScript</span></div>
@@ -62,7 +62,7 @@
         </div>
 
         <!-- 2. Ayto HomeFinder -->
-        <div class="glass-panel project-item" data-cat="web">
+        <div class="glass-panel project-item" data-cat="frontend">
           <div class="project-thumb" onclick="openProjectModal('Ayto HomeFinder — Real Estate Web App', 'images/homefinder.png', 'Property discovery platform with clean listing cards, search filters, and mobile-first layout deployed on Vercel.', 'https://ayto-homefinder.vercel.app', 'https://github.com/hiramansha')">
             <img src="images/homefinder.png" alt="Ayto HomeFinder" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'" />
           </div>
@@ -76,22 +76,8 @@
           </div>
         </div>
 
-        <!-- 3. Parking Management System -->
-        <div class="glass-panel project-item" data-cat="software">
-          <div class="project-thumb" onclick="openProjectModal('Parking Management System', 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80', 'Software system to manage vehicle entry, exit, slot allocation, and database records.', 'https://github.com/hiramansha', 'https://github.com/hiramansha')">
-            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" alt="Parking Management System" />
-          </div>
-          <span class="kicker-pill">SOFTWARE PROJECT</span>
-          <h3 style="font-size:18px;margin-bottom:6px;">Parking Management System</h3>
-          <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Automated system to manage vehicle entry/exit tracking, slot allocation, and database design.</p>
-          <div style="margin-bottom:14px;"><span class="tag-pill">C++</span><span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">Database Design</span></div>
-          <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">
-            <a href="https://github.com/hiramansha" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fab fa-github"></i> View Repository</a>
-          </div>
-        </div>
-
-        <!-- 4. Weather Forecast App -->
-        <div class="glass-panel project-item" data-cat="web">
+        <!-- 3. Weather Forecast App -->
+        <div class="glass-panel project-item" data-cat="api">
           <div class="project-thumb" onclick="openProjectModal('Real-Time Weather Forecast App', 'images/weatherapp.png', 'Live city weather application powered by REST APIs displaying temperature, humidity, and wind speed.', 'https://hiramansha.github.io/WeatherApp/', 'https://github.com/hiramansha/WeatherApp')">
             <img src="images/weatherapp.png" alt="Weather App" onerror="this.src='https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80'" />
           </div>
@@ -105,8 +91,8 @@
           </div>
         </div>
 
-        <!-- 5. Interactive Quiz App -->
-        <div class="glass-panel project-item" data-cat="web">
+        <!-- 4. Interactive Quiz App -->
+        <div class="glass-panel project-item" data-cat="frontend">
           <div class="project-thumb" onclick="openProjectModal('Interactive Quiz Web Application', 'images/quizapp.png', 'Dynamic multi-question quiz app with instant score tracking, timer feedback, and clean UI.', 'https://hiramansha.github.io/Quiz-App/', 'https://github.com/hiramansha/Quiz-App')">
             <img src="images/quizapp.png" alt="Quiz App" onerror="this.src='https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80'" />
           </div>
@@ -120,23 +106,9 @@
           </div>
         </div>
 
-        <!-- 6. AI Educational Videos -->
-        <div class="glass-panel project-item" data-cat="software">
-          <div class="project-thumb" onclick="openProjectModal('AI Educational Videos — Content Creation', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80', 'Created AI-based educational videos for kids and elders learning purposes with interactive visual storytelling.', 'contact.html', 'contact.html')">
-            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="AI Educational Videos" />
-          </div>
-          <span class="kicker-pill">AI &amp; CREATIVE MEDIA</span>
-          <h3 style="font-size:18px;margin-bottom:6px;">AI Educational Videos</h3>
-          <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Designed engaging AI-powered educational videos simplifying learning concepts through storytelling.</p>
-          <div style="margin-bottom:14px;"><span class="tag-pill">Canva</span><span class="tag-pill">CapCut</span><span class="tag-pill">AI Tools</span><span class="tag-pill">Storytelling</span></div>
-          <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">
-            <a href="contact.html" style="color:var(--accent);text-decoration:none;"><i class="fas fa-play-circle"></i> Request Samples</a>
-          </div>
-        </div>
-
-        <!-- 7. Hira.dev Full-Stack Portfolio -->
-        <div class="glass-panel project-item" data-cat="web">
-          <div class="project-thumb" onclick="openProjectModal('Hira.dev — Full-Stack Portfolio + D1 Backend', 'images/portfolio.png', 'Multi-page personal portfolio integrated with Cloudflare D1 SQL database and serverless contact API.', 'https://hiraa-portfolio.vercel.app', 'https://github.com/hiramansha')">
+        <!-- 5. Hira.dev Full-Stack Portfolio -->
+        <div class="glass-panel project-item" data-cat="api">
+          <div class="project-thumb" onclick="openProjectModal('Hira.dev — Full-Stack Portfolio + D1 Backend', 'images/portfolio.png', 'Multi-page personal portfolio integrated with Cloudflare D1 SQL database and serverless contact API.', 'https://hiraa-portfolio.vercel.app', 'https://github.com/hiramansha/Hiraa-Portfolio')">
             <img src="images/portfolio.png" alt="Hira.dev Portfolio" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'" />
           </div>
           <span class="kicker-pill">FULL-STACK</span>
@@ -144,7 +116,7 @@
           <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Multi-page portfolio connected to a serverless REST API and Cloudflare D1 SQL database.</p>
           <div style="margin-bottom:14px;"><span class="tag-pill">HTML/CSS/JS</span><span class="tag-pill">Cloudflare D1</span><span class="tag-pill">Vercel</span></div>
           <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">
-            <a href="https://github.com/hiramansha" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> Code</a>
+            <a href="https://github.com/hiramansha/Hiraa-Portfolio" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> Code</a>
             <a href="https://hiraa-portfolio.vercel.app" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fas fa-external-link-alt"></i> Live</a>
           </div>
         </div>
@@ -200,7 +172,7 @@
             <li><a href="about.html">Web App Development</a></li>
             <li><a href="about.html">API &amp; Backend Systems</a></li>
             <li><a href="about.html">Database &amp; Cloud</a></li>
-            <li><a href="about.html">UI / UX &amp; AI Media</a></li>
+            <li><a href="about.html">UI / UX Design</a></li>
           </ul>
         </div>
 
