@@ -10,6 +10,7 @@
 <body>
   <div id="scrollBar"></div>
 
+  <!-- Sticky Top Header -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
@@ -21,9 +22,9 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
         <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
-        <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" title="Menu"><i class="fas fa-bars"></i></button>
       </div>
     </div>
   </header>
@@ -36,7 +37,7 @@
         <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">Software Engineering student turning ideas into responsive web apps, software systems, and engaging digital content.</p>
       </div>
 
-      <!-- Profile Hero Card (Like Screenshot 4) -->
+      <!-- Profile Hero Card -->
       <div class="grid-2" style="margin-bottom:56px;align-items:center;">
         <div class="glass-panel" style="text-align:center;padding:48px 24px;background:linear-gradient(135deg, var(--accent), var(--accent-2));color:#fff;">
           <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:68px;font-weight:800;letter-spacing:-2px;">HM</div>
@@ -68,7 +69,7 @@
         </div>
       </div>
 
-      <!-- Dual Column Education & Activities Timeline (Like Screenshot 5) -->
+      <!-- Dual Column Education & Activities Timeline -->
       <div class="page-header center">
         <span class="kicker-pill">&lt;/&gt; my journey</span>
         <h2 class="page-heading">Education &amp; <span class="grad-text">Activities</span></h2>
@@ -123,13 +124,61 @@
     </div>
   </main>
 
+  <!-- Full 4-Column Footer -->
   <footer>
-    <div class="container footer-bottom">
-      <span>© 2026 Hira Mansha. All rights reserved.</span>
-      <span><a href="skills.html" style="color:var(--accent);text-decoration:none;">Next: Skills &amp; Technologies &rarr;</a></span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom:12px;"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
+          <p style="font-size:13.5px;margin-bottom:14px;">Software Engineering student at PTUT Lahore &amp; Full-Stack Web Developer building fast, scalable, and responsive digital solutions.</p>
+          <div class="social-row">
+            <a href="https://github.com/hiramansha" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/Hira-mansha" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:hiramansha527@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/923055767049" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="about.html">Web App Development</a></li>
+            <li><a href="about.html">API &amp; Backend Systems</a></li>
+            <li><a href="about.html">Database &amp; Cloud</a></li>
+            <li><a href="about.html">UI / UX &amp; AI Media</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hiramansha527@gmail.com"><i class="fas fa-envelope"></i> hiramansha527@gmail.com</a></li>
+            <li><a href="tel:+923055767049"><i class="fas fa-phone"></i> +92 305 5767049</a></li>
+            <li><i class="fas fa-map-marker-alt"></i> Johar Town, Lahore</li>
+            <li><a href="Hira_Mansha_Resume.pdf" download><i class="fas fa-download"></i> Download CV</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hira Mansha. All rights reserved.</span>
+        <span>Built with HTML, CSS, JS &amp; Cloudflare D1 ♥</span>
+      </div>
     </div>
   </footer>
 
+  <div id="toastBox">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
