@@ -1,18 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skills | Hira.dev</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+  <title>Skills | Hira Mansha</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="cursor-spotlight"></div>
-  <div class="aurora-blob blob-1"></div>
-  <div class="aurora-blob blob-2"></div>
+  <div id="scrollBar"></div>
 
   <header>
     <div class="nav-wrap">
@@ -25,8 +21,8 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle"><i class="fas fa-sun" id="themeIcon"></i></button>
-        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
+        <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> Resume</a>
         <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
       </div>
     </div>
@@ -34,82 +30,98 @@
 
   <main class="page-section">
     <div class="container">
-      <div class="page-header">
-        <span class="page-kicker">// Technical Stack</span>
-        <h1 class="page-heading">My <span class="grad-text">Expertise</span></h1>
+      <div class="page-header anim-1">
+        <span class="page-kicker">Technical Stack</span>
+        <h1 class="page-heading">Skills &amp; <span class="grad-text">Expertise</span></h1>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-3" style="margin-bottom: 40px;">
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fab fa-html5" style="font-size:26px;color:#38bdf8;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fab fa-html5" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">95%</span>
           </div>
-          <h3>HTML5, CSS3 &amp; Bootstrap</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Clean, accessible, mobile-first layouts using CSS Grid, Flexbox, and Bootstrap.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:95%;"></div></div>
+          <h3 style="font-size:18px;">HTML5, CSS3 &amp; Bootstrap</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Semantic markup, responsive CSS Grid/Flexbox layouts, and mobile-first UI.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="95%"></div></div>
         </div>
 
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fab fa-js" style="font-size:26px;color:#a855f7;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fab fa-js" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">85%</span>
           </div>
-          <h3>JavaScript (ES6+) &amp; REST APIs</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Interactive DOM apps, async Fetch API integrations, and dynamic state logic.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:85%;"></div></div>
+          <h3 style="font-size:18px;">JavaScript (ES6+) &amp; REST APIs</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Async Fetch API integrations, DOM manipulation, and dynamic client-side logic.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="85%"></div></div>
         </div>
 
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fab fa-php" style="font-size:26px;color:#38bdf8;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fab fa-php" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">82%</span>
           </div>
-          <h3>PHP &amp; Serverless Backend</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Server-side logic, authentication, API endpoints, and webhook integrations.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div>
+          <h3 style="font-size:18px;">PHP &amp; Serverless APIs</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Form handling, authentication workflows, REST endpoints, and backend logic.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="82%"></div></div>
         </div>
 
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fas fa-database" style="font-size:26px;color:#a855f7;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fas fa-database" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">84%</span>
           </div>
-          <h3>MySQL &amp; Cloudflare D1</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Relational database schema design, CRUD operations, and optimized SQL queries.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div>
+          <h3 style="font-size:18px;">MySQL &amp; Cloudflare D1</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Relational database schema design, CRUD queries, and cloud SQL persistence.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="84%"></div></div>
         </div>
 
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fas fa-pen-nib" style="font-size:26px;color:#38bdf8;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fas fa-pen-nib" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">88%</span>
           </div>
-          <h3>UI/UX Visual Design</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Modern dark/light interfaces, typography hierarchy, and user-centered wireframing.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+          <h3 style="font-size:18px;">UI/UX &amp; Responsive Design</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Clean typography hierarchy, accessible contrast, and cross-browser compatibility.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="88%"></div></div>
         </div>
 
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-            <i class="fab fa-git-alt" style="font-size:26px;color:#a855f7;"></i>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <i class="fab fa-git-alt" style="font-size:24px;color:var(--accent);"></i>
             <span class="tag-pill">86%</span>
           </div>
-          <h3>Git, GitHub &amp; Vercel</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">Version control workflows, CI/CD deployments on Vercel and GitHub Pages.</p>
-          <div class="bar-track"><div class="bar-fill" style="width:86%;"></div></div>
+          <h3 style="font-size:18px;">Git, GitHub &amp; Vercel</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Version control workflows, live deployments on Vercel, and GitHub Pages.</p>
+          <div class="bar-track"><div class="bar-fill" style="width:0%;" data-width="86%"></div></div>
+        </div>
+      </div>
+
+      <!-- Core Software Engineering Coursework -->
+      <div class="glass-panel">
+        <h3 style="font-size:18px;margin-bottom:12px;">Relevant Software Engineering Coursework</h3>
+        <div>
+          <span class="tag-pill">Web Engineering</span>
+          <span class="tag-pill">Database Management Systems (MySQL)</span>
+          <span class="tag-pill">Object-Oriented Programming (OOP)</span>
+          <span class="tag-pill">Data Structures &amp; Algorithms</span>
+          <span class="tag-pill">Software Requirements Engineering</span>
+          <span class="tag-pill">Human-Computer Interaction (UI/UX)</span>
         </div>
       </div>
     </div>
   </main>
 
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
   <footer>
     <div class="container footer-row">
       <span>© 2026 <strong>Hira Mansha</strong> — Full-Stack Web Developer</span>
-      <span><a href="projects.html" style="color:var(--accent-2);text-decoration:none;">Next: Featured Projects &rarr;</a></span>
+      <span><a href="projects.html" style="color:var(--accent);text-decoration:none;">Next: Featured Projects &rarr;</a></span>
     </div>
   </footer>
 
+  <div id="toastBox">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
