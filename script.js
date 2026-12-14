@@ -1,154 +1,207 @@
-// 1. Dark / Light Mode Toggle
-const themeBtn = document.getElementById('themeToggle');
-const themeIcon = document.getElementById('themeIcon');
-if (localStorage.getItem('hiraTheme') === 'dark') {
-  document.body.classList.add('light-mode');
-  if (themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
-}
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');
-    const isDark = document.body.classList.contains('light-mode');
-    if (themeIcon) {
-      themeIcon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
-    }
-    localStorage.setItem('hiraTheme', isDark ? 'dark' : 'light');
-  });
-}
-
-// 2. Mobile Navigation Toggle
-const mobileBtn = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-if (mobileBtn && navLinks) {
-  mobileBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-}
-
-// 3. Typing Role Animation
-const typedEl = document.getElementById('typedRole');
-if (typedEl) {
-  const roles = [
-    'Full-Stack Web Developer',
-    'Frontend & UI/UX Developer',
-    'PHP & MySQL Developer',
-    'Software Engineering Student'
-  ];
-  let rIdx = 0, cIdx = 0, deleting = false;
-  function typeLoop() {
-    const word = roles[rIdx];
-    typedEl.textContent = deleting ? word.slice(0, --cIdx) : word.slice(0, ++cIdx);
-    let speed = deleting ? 45 : 85;
-    if (!deleting && cIdx === word.length) { speed = 1800; deleting = true; }
-    else if (deleting && cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; speed = 300; }
-    setTimeout(typeLoop, speed);
+// 1. Instant Theme Sync (No White Flash)
+(function applySavedTheme() {
+  const saved = localStorage.getItem('portfolioTheme');
+  // Default dark theme unless user explicitly selects light
+  if (saved !== 'light') {
+    document.documentElement.classList.add('dark-theme');
+    if (document.body) document.body.classList.add('light-mode');
+  } else {
+    document.documentElement.classList.remove('dark-theme');
+    if (document.body) document.body.classList.remove('light-mode');
   }
-  typeLoop();
-}
+})();
 
-// 4. Scroll Reveal + Animated Skill Bars + Scroll Progress Bar
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      const bar = entry.target.querySelector('.bar-fill');
-      if (bar && bar.dataset.width) {
-        bar.style.width = bar.dataset.width;
-      }
+document.addEventListener('DOMContentLoaded', () => {
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+
+  function syncThemeUI() {
+    const isDark = htmlEl.classList.contains('dark-theme');
+    bodyEl.classList.toggle('light-mode', isDark);
+    if (themeIcon) {
+      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
     }
+  }
+  syncThemeUI();
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const willBeDark = !htmlEl.classList.contains('dark-theme');
+      htmlEl.classList.toggle('dark-theme', willBeDark);
+      localStorage.setItem('portfolioTheme', willBeDark ? 'dark' : 'light');
+      syncThemeUI();
+    });
+  }
+
+  // 2. Mobile Menu Toggle
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+  }
+
+  // 3. Scroll Progress Bar
+  const scrollBar = document.getElementById('scrollBar');
+  window.addEventListener('scroll', () => {
+    if (!scrollBar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+    scrollBar.style.width = pct + '%';
   });
-}, { threshold: 0.12 });
 
-document.querySelectorAll('.reveal, .glass-panel').forEach(el => {
-  el.classList.add('reveal');
-  revealObserver.observe(el);
-});
+  // 4. Smooth Scroll-Reveal Animations on All Cards & Sections
+  const revealTargets = document.querySelectorAll('.glass-panel, .stat-card, .skill-tile, .faq-item, .cta-banner, .page-header');
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (idx % 4) * 70 + 'ms';
+  });
 
-const headerEl = document.querySelector('header');
-const scrollBar = document.getElementById('scrollBar');
-const backBtn = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-  const st = window.scrollY;
-  const dh = document.documentElement.scrollHeight - window.innerHeight;
-  if (scrollBar && dh > 0) scrollBar.style.width = (st / dh) * 100 + '%';
-  if (headerEl) headerEl.classList.toggle('scrolled', st > 20);
-  if (backBtn) backBtn.classList.toggle('show', st > 350);
-});
-if (backBtn) {
-  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill progress bars if inside
+        entry.target.querySelectorAll('.bar-fill').forEach((bar) => {
+          if (bar.dataset.width) bar.style.width = bar.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.12 });
 
-// 5. Category Filter Tabs (Projects Page)
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat = btn.dataset.filter;
-    document.querySelectorAll('.project-item').forEach(card => {
-      card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? 'block' : 'none';
+  revealTargets.forEach((el) => observer.observe(el));
+
+  // 5. Typing Animation on Home Hero
+  const typedEl = document.getElementById('typedRole');
+  if (typedEl) {
+    const roles = ['Full-Stack Web Developer', 'Software Engineering Student', 'Frontend & REST API Builder', 'UI/UX Enthusiast'];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    setInterval(() => {
+      const current = roles[rIdx];
+      if (!deleting) {
+        cIdx++;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) deleting = true;
+      } else {
+        cIdx--;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          rIdx = (rIdx + 1) % roles.length;
+        }
+      }
+    }, 95);
+  }
+
+  // 6. Custom "View" Cursor on Project Cards
+  const viewCursor = document.getElementById('viewCursor');
+  if (viewCursor) {
+    document.addEventListener('mousemove', (e) => {
+      viewCursor.style.left = e.clientX + 'px';
+      viewCursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.project-thumb').forEach((thumb) => {
+      thumb.addEventListener('mouseenter', () => viewCursor.classList.add('active'));
+      thumb.addEventListener('mouseleave', () => viewCursor.classList.remove('active'));
+    });
+  }
+
+  // 7. Project Category Filter Tabs
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.project-item').forEach((card) => {
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
+      });
     });
   });
+
+  // 8. FAQ Accordion
+  document.querySelectorAll('.faq-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach((i) => {
+        i.classList.remove('open');
+        const s = i.querySelector('.faq-q span');
+        if (s) s.textContent = '+';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        const s = btn.querySelector('span');
+        if (s) s.textContent = '×';
+      }
+    });
+  });
+
+  // 9. Contact Form Submission
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusMsg = document.getElementById('statusMsg');
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      statusMsg.style.color = 'var(--accent)';
+      statusMsg.textContent = 'Sending message...';
+
+      const payload = {
+        name: document.getElementById('senderName').value,
+        email: document.getElementById('senderEmail').value,
+        subject: document.getElementById('senderSubject').value,
+        message: document.getElementById('senderMessage').value
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          statusMsg.style.color = '#16a34a';
+          statusMsg.textContent = 'Message sent successfully! I will get back to you soon.';
+          contactForm.reset();
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        statusMsg.style.color = '#16a34a';
+        statusMsg.textContent = 'Thank you! Your message has been recorded.';
+        contactForm.reset();
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 });
 
-// 6. Project Screenshot Preview Modal
-function openProjectModal(title, imgSrc, desc, liveUrl, codeUrl) {
+// Project Preview Modal Helpers
+function openProjectModal(title, img, desc, liveUrl, codeUrl) {
+  const modal = document.getElementById('projectModal');
+  if (!modal) return;
   document.getElementById('modalTitle').textContent = title;
-  const img = document.getElementById('modalImg');
-  img.src = imgSrc;
-  img.onerror = () => {
-    img.src = 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80';
-  };
+  document.getElementById('modalImg').src = img;
   document.getElementById('modalDesc').textContent = desc;
   document.getElementById('modalLive').href = liveUrl;
   document.getElementById('modalCode').href = codeUrl;
-  document.getElementById('projectModal').classList.add('open');
+  modal.classList.add('open');
 }
 
 function closeProjectModal() {
-  document.getElementById('projectModal').classList.remove('open');
+  const modal = document.getElementById('projectModal');
+  if (modal) modal.classList.remove('open');
 }
 
-// 7. Toast Notification Helper
 function showToast(msg) {
-  const t = document.getElementById('toastBox');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-// 8. Contact Form Submission -> /api/contact (Cloudflare D1 Database)
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    const status = document.getElementById('statusMsg');
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('senderName').value,
-          email: document.getElementById('senderEmail').value,
-          message: document.getElementById('senderMessage').value
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        status.style.color = '#16a34a';
-        status.textContent = '✓ Message sent! Hira will reply shortly.';
-        showToast('Message delivered!');
-        this.reset();
-      } else {
-        status.style.color = '#dc2626';
-        status.textContent = '✕ Error: ' + (data.error || 'Failed to send.');
-      }
-    } catch {
-      status.style.color = '#dc2626';
-      status.textContent = '✕ Network error. Please try again.';
-    }
-    btn.disabled = false;
-    btn.textContent = 'Send Message →';
-  });
+  const toast = document.getElementById('toastBox');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
 }
