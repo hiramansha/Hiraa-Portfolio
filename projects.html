@@ -11,6 +11,7 @@
   <div id="scrollBar"></div>
   <div id="viewCursor">View</div>
 
+  <!-- Sticky Top Header -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
@@ -22,9 +23,9 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
         <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
-        <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" title="Menu"><i class="fas fa-bars"></i></button>
       </div>
     </div>
   </header>
@@ -62,7 +63,7 @@
 
         <!-- 2. Ayto HomeFinder -->
         <div class="glass-panel project-item" data-cat="web">
-          <div class="project-thumb" onclick="openProjectModal('Ayto HomeFinder — Real Estate Web App', 'images/homefinder.png', 'Property discovery platform with clean listing cards, search filters, and mobile-first layout deployed on Vercel.', 'https://ayto-homefinder.vercel.app', 'https://github.com/hiramansha/Hiraa-Portfolio/issues')">
+          <div class="project-thumb" onclick="openProjectModal('Ayto HomeFinder — Real Estate Web App', 'images/homefinder.png', 'Property discovery platform with clean listing cards, search filters, and mobile-first layout deployed on Vercel.', 'https://ayto-homefinder.vercel.app', 'https://github.com/hiramansha')">
             <img src="images/homefinder.png" alt="Ayto HomeFinder" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'" />
           </div>
           <span class="kicker-pill">WEB APP</span>
@@ -70,14 +71,14 @@
           <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Modern real estate property finder with clean UI cards and structured search experience.</p>
           <div style="margin-bottom:14px;"><span class="tag-pill">HTML5</span><span class="tag-pill">CSS3</span><span class="tag-pill">JavaScript</span><span class="tag-pill">Vercel</span></div>
           <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">
-            <a href="https://github.com/hiramansha/Hiraa-Portfolio/issues" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://github.com/hiramansha" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> GitHub</a>
             <a href="https://ayto-homefinder.vercel.app" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
           </div>
         </div>
 
-        <!-- 3. Parking Management System (From Resume) -->
+        <!-- 3. Parking Management System -->
         <div class="glass-panel project-item" data-cat="software">
-          <div class="project-thumb" onclick="openProjectModal('Parking Management System', 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80', 'Software system to manage vehicle entry, exit, slot allocation, and database records.', 'https://github.com/hiramansha/Hiraa-Portfolio/issues', 'https://github.com/hiramansha/Hiraa-Portfolio/issues')">
+          <div class="project-thumb" onclick="openProjectModal('Parking Management System', 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80', 'Software system to manage vehicle entry, exit, slot allocation, and database records.', 'https://github.com/hiramansha', 'https://github.com/hiramansha')">
             <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" alt="Parking Management System" />
           </div>
           <span class="kicker-pill">SOFTWARE PROJECT</span>
@@ -85,7 +86,7 @@
           <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Automated system to manage vehicle entry/exit tracking, slot allocation, and database design.</p>
           <div style="margin-bottom:14px;"><span class="tag-pill">C++</span><span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">Database Design</span></div>
           <div style="display:flex;gap:14px;font-size:13px;font-weight:600;">
-            <a href="https://github.com/hiramansha/Hiraa-Portfolio/issues" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fab fa-github"></i> View Repository</a>
+            <a href="https://github.com/hiramansha" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fab fa-github"></i> View Repository</a>
           </div>
         </div>
 
@@ -119,7 +120,7 @@
           </div>
         </div>
 
-        <!-- 6. AI Educational Videos (From Resume) -->
+        <!-- 6. AI Educational Videos -->
         <div class="glass-panel project-item" data-cat="software">
           <div class="project-thumb" onclick="openProjectModal('AI Educational Videos — Content Creation', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80', 'Created AI-based educational videos for kids and elders learning purposes with interactive visual storytelling.', 'contact.html', 'contact.html')">
             <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="AI Educational Videos" />
@@ -167,13 +168,61 @@
     </div>
   </div>
 
+  <!-- Full 4-Column Footer -->
   <footer>
-    <div class="container footer-bottom">
-      <span>© 2026 Hira Mansha. All rights reserved.</span>
-      <span><a href="contact.html" style="color:var(--accent);text-decoration:none;">Next: Contact Me &rarr;</a></span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom:12px;"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
+          <p style="font-size:13.5px;margin-bottom:14px;">Software Engineering student at PTUT Lahore &amp; Full-Stack Web Developer building fast, scalable, and responsive digital solutions.</p>
+          <div class="social-row">
+            <a href="https://github.com/hiramansha" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/Hira-mansha" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:hiramansha527@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/923055767049" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="about.html">Web App Development</a></li>
+            <li><a href="about.html">API &amp; Backend Systems</a></li>
+            <li><a href="about.html">Database &amp; Cloud</a></li>
+            <li><a href="about.html">UI / UX &amp; AI Media</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hiramansha527@gmail.com"><i class="fas fa-envelope"></i> hiramansha527@gmail.com</a></li>
+            <li><a href="tel:+923055767049"><i class="fas fa-phone"></i> +92 305 5767049</a></li>
+            <li><i class="fas fa-map-marker-alt"></i> Johar Town, Lahore</li>
+            <li><a href="Hira_Mansha_Resume.pdf" download><i class="fas fa-download"></i> Download CV</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hira Mansha. All rights reserved.</span>
+        <span>Built with HTML, CSS, JS &amp; Cloudflare D1 ♥</span>
+      </div>
     </div>
   </footer>
 
+  <div id="toastBox">Copied!</div>
   <script src="script.js"></script>
 </body>
 </html>
