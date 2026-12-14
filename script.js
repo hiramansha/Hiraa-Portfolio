@@ -1,92 +1,98 @@
-// 1. Live Typing Animation
-const roles = ["Frontend Web Developer", "UI/UX Designer", "Software Engineering Student"];
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingText = document.getElementById("typing-text");
-
-function typeRole() {
-    const current = roles[roleIndex];
-    if (isDeleting) {
-        typingText.textContent = current.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingText.textContent = current.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    let delay = isDeleting ? 50 : 100;
-
-    if (!isDeleting && charIndex === current.length) {
-        delay = 1800;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 400;
-    }
-    setTimeout(typeRole, delay);
-}
-typeRole();
+// 1. Interactive Mouse Spotlight
+window.addEventListener('mousemove', (e) => {
+  document.body.style.setProperty('--mx', e.clientX + 'px');
+  document.body.style.setProperty('--my', e.clientY + 'px');
+});
 
 // 2. Dark / Light Mode Toggle
-const themeToggle = document.getElementById("theme-toggle");
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    themeToggle.textContent = document.body.classList.contains("dark-mode") ? "☀" : "☾";
-});
+const themeBtn = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+if (localStorage.getItem('hiraTheme') === 'light') {
+  document.body.classList.add('light-mode');
+  if (themeIcon) themeIcon.classList.replace('fa-sun', 'fa-moon');
+}
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const isLight = document.body.classList.contains('light-mode');
+    themeIcon.classList.replace(isLight ? 'fa-sun' : 'fa-moon', isLight ? 'fa-moon' : 'fa-sun');
+    localStorage.setItem('hiraTheme', isLight ? 'light' : 'dark');
+  });
+}
 
-// 3. Mobile Menu Toggle
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-});
+// 3. Mobile Nav Toggle
+const mobileBtn = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+if (mobileBtn && navLinks) {
+  mobileBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+}
 
-// 4. Interactive Project Filter
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+// 4. Typing Animation on Home Page
+const typedEl = document.getElementById('typedRole');
+if (typedEl) {
+  const roles = [
+    'Full-Stack Web Developer',
+    'PHP & MySQL Specialist',
+    'Frontend & UI/UX Designer',
+    'Software Engineering Student'
+  ];
+  let rIdx = 0, cIdx = 0, del = false;
+  function typeLoop() {
+    const word = roles[rIdx];
+    typedEl.textContent = del ? word.slice(0, --cIdx) : word.slice(0, ++cIdx);
+    let speed = del ? 45 : 85;
+    if (!del && cIdx === word.length) { speed = 1800; del = true; }
+    else if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; speed = 300; }
+    setTimeout(typeLoop, speed);
+  }
+  typeLoop();
+}
 
-filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const category = btn.getAttribute("data-filter");
-        projectCards.forEach(card => {
-            const cardCat = card.getAttribute("data-category");
-            if (category === "all" || cardCat.includes(category)) {
-                card.style.display = "block";
-            } else {
-                card.style.display = "none";
-            }
-        });
+// 5. Projects Filter (Projects Page)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.filter;
+    document.querySelectorAll('.project-item').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? 'block' : 'none';
     });
+  });
 });
 
-// 5. Scroll Progress Bar & Scroll-to-Top Button
-const scrollProgress = document.getElementById("scroll-progress");
-const scrollTopBtn = document.getElementById("scroll-top");
-
-window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
-    scrollProgress.style.width = progress + "%";
-
-    scrollTopBtn.style.display = scrollTop > 400 ? "block" : "none";
-});
-
-scrollTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// 6. Contact Form Submission Feedback
-const contactForm = document.getElementById("contact-form");
-const formMessage = document.getElementById("form-message");
-
-contactForm.addEventListener("submit", (e) => {
+// 6. Contact Form -> Vercel /api/contact -> Cloudflare D1 Database
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    formMessage.textContent = "Thank you! Your message has been sent to Hira Mansha.";
-    contactForm.reset();
-});
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('statusMsg');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('senderName').value,
+          email: document.getElementById('senderEmail').value,
+          message: document.getElementById('senderMessage').value
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        status.style.color = '#34d399';
+        status.textContent = '✓ Message saved! Hira will reply soon.';
+        this.reset();
+      } else {
+        status.style.color = '#f87171';
+        status.textContent = '✕ Error: ' + (data.error || 'Failed to send.');
+      }
+    } catch {
+      status.style.color = '#f87171';
+      status.textContent = '✕ Network error. Please try again.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Send Message →';
+  });
+}
