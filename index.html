@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="scrollBar"></div>
+
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
@@ -31,18 +33,18 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <div class="availability-badge">
+          <div class="availability-badge anim-1">
             <span class="pulse-dot"></span> Open to Internships &amp; Junior Developer Roles
           </div>
-          <h1 class="hero-title">
+          <h1 class="hero-title anim-2">
             Hi, I’m <span class="grad-text">Hira Mansha</span>.<br />
             I build clean, fast web applications.
           </h1>
-          <div class="typing-box"><span id="typedRole">Full-Stack Web Developer</span>|</div>
-          <p class="hero-lead">
+          <div class="typing-box anim-3"><span id="typedRole">Full-Stack Web Developer</span>|</div>
+          <p class="hero-lead anim-3">
             Software Engineering student in Lahore focused on responsive frontend interfaces, PHP &amp; MySQL backends, and REST API integrations.
           </p>
-          <div class="cta-group">
+          <div class="cta-group anim-4">
             <a href="projects.html" class="btn-primary-glow">View Projects &rarr;</a>
             <a href="contact.html" class="btn-glass">Get in Touch</a>
             <a href="https://github.com/hiramansha" target="_blank" class="btn-glass"><i class="fab fa-github"></i> GitHub</a>
@@ -50,7 +52,7 @@
         </div>
 
         <!-- Clean Developer Overview Card -->
-        <div class="dev-card">
+        <div class="dev-card anim-3">
           <div class="dev-card-top">
             <div class="dev-avatar">HM</div>
             <div>
@@ -81,10 +83,32 @@
       </div>
     </section>
 
-    <!-- Services / What I Do Section -->
+    <!-- Continuous Tech Marquee Strip -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span><i class="fab fa-html5"></i>HTML5</span>
+        <span><i class="fab fa-css3-alt"></i>CSS3 &amp; Grid</span>
+        <span><i class="fab fa-js"></i>JavaScript (ES6+)</span>
+        <span><i class="fab fa-php"></i>PHP Backend</span>
+        <span><i class="fas fa-database"></i>MySQL Databases</span>
+        <span><i class="fab fa-bootstrap"></i>Bootstrap</span>
+        <span><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
+        <span><i class="fas fa-server"></i>REST APIs</span>
+        <span><i class="fab fa-html5"></i>HTML5</span>
+        <span><i class="fab fa-css3-alt"></i>CSS3 &amp; Grid</span>
+        <span><i class="fab fa-js"></i>JavaScript (ES6+)</span>
+        <span><i class="fab fa-php"></i>PHP Backend</span>
+        <span><i class="fas fa-database"></i>MySQL Databases</span>
+        <span><i class="fab fa-bootstrap"></i>Bootstrap</span>
+        <span><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
+        <span><i class="fas fa-server"></i>REST APIs</span>
+      </div>
+    </div>
+
+    <!-- Services / What I Offer Section -->
     <section class="page-section" style="border-bottom:1px solid var(--border);">
       <div class="container">
-        <div class="page-header">
+        <div class="page-header reveal">
           <span class="page-kicker">What I Offer</span>
           <h2 class="page-heading">Core Services</h2>
         </div>
@@ -111,7 +135,7 @@
     <!-- Selected Projects Preview with Real Screenshot Slots -->
     <section class="page-section">
       <div class="container">
-        <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+        <div class="page-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
           <div>
             <span class="page-kicker">Portfolio</span>
             <h2 class="page-heading">Recent Work</h2>
@@ -169,6 +193,8 @@
       </div>
     </div>
   </div>
+
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
 
   <footer>
     <div class="container footer-row">
