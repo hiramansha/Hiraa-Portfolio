@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hira Mansha | Full-Stack Web Developer</title>
+  <title>Hira Mansha | Software Engineer &amp; Web Developer</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="scrollBar"></div>
+  <div id="viewCursor">View</div>
 
+  <!-- Sticky Top Header -->
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="logo"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
@@ -22,163 +24,181 @@
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" title="Switch Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
-        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> Resume</a>
-        <button class="icon-btn mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        <a href="Hira_Mansha_Resume.pdf" download class="cv-btn"><i class="fas fa-download"></i> CV</a>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" title="Menu"><i class="fas fa-bars"></i></button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section with Orbiting Ring -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <div class="availability-badge anim-1">
-            <span class="pulse-dot"></span> Open to Internships &amp; Junior Developer Roles
-          </div>
-          <h1 class="hero-title anim-2">
-            Hi, I’m <span class="grad-text">Hira Mansha</span>.<br />
-            I build clean, fast web applications.
-          </h1>
-          <div class="typing-box anim-3"><span id="typedRole">Full-Stack Web Developer</span>|</div>
-          <p class="hero-lead anim-3">
-            Software Engineering student in Lahore focused on responsive frontend interfaces, PHP &amp; MySQL backends, and REST API integrations.
+          <div class="availability-badge"><span class="pulse-dot"></span> Open to Software Engineering Internships</div>
+          <h1 class="hero-title">Hi, I’m <span class="grad-text">Hira Mansha</span> 👋<br />I build clean, fast<br />web &amp; software apps.</h1>
+          <div class="typing-box">&gt; <span id="typedRole">Full-Stack Web Developer</span>|</div>
+          <p class="hero-lead">
+            Software Engineering student at PTUT Lahore (CGPA 3.07) building responsive web interfaces (HTML, CSS, JS, PHP, MySQL) and software systems (C++, Java, Python).
           </p>
-          <div class="cta-group anim-4">
-            <a href="projects.html" class="btn-primary-glow">View Projects &rarr;</a>
-            <a href="contact.html" class="btn-glass">Get in Touch</a>
-            <a href="https://github.com/hiramansha" target="_blank" class="btn-glass"><i class="fab fa-github"></i> GitHub</a>
+          <div class="cta-group">
+            <a href="projects.html" class="btn-primary-glow">View My Work &rarr;</a>
+            <a href="Hira_Mansha_Resume.pdf" download class="btn-glass"><i class="fas fa-download"></i> Download CV</a>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/hiramansha" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/Hira-mansha" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:hiramansha527@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/923055767049" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
 
-        <!-- Clean Developer Overview Card -->
-        <div class="dev-card anim-3">
-          <div class="dev-card-top">
-            <div class="dev-avatar">HM</div>
-            <div>
-              <h3 style="font-size:18px;">Hira Mansha</h3>
-              <p style="font-size:13px;color:var(--muted);">BS Software Engineering • PTUT Lahore</p>
+        <div class="orbit-stage">
+          <div class="float-pill fp-1"><i class="fas fa-bolt" style="color:var(--accent);"></i><div><strong>7+ Projects</strong><br><span style="color:var(--muted);font-size:11px;">Web, Software &amp; AI</span></div></div>
+          <div class="orbit-ring-outer">
+            <div class="orbit-ring-inner">
+              <div class="orbit-core">HM<span style="font-size:12px;color:var(--muted);font-weight:600;">Software Eng.</span></div>
             </div>
           </div>
-          <div class="dev-stat-list">
-            <div class="dev-stat">
-              <strong>5+ Live</strong>
-              <span>Deployed Web Apps</span>
-            </div>
-            <div class="dev-stat">
-              <strong>Full-Stack</strong>
-              <span>HTML, JS, PHP &amp; SQL</span>
-            </div>
-          </div>
-          <div style="margin-bottom:16px;">
-            <span class="tag-pill">HTML5 / CSS3</span>
-            <span class="tag-pill">JavaScript ES6+</span>
-            <span class="tag-pill">PHP</span>
-            <span class="tag-pill">MySQL</span>
-            <span class="tag-pill">REST APIs</span>
-            <span class="tag-pill">Git &amp; Vercel</span>
-          </div>
-          <a href="about.html" style="font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;">Read full background &rarr;</a>
+          <div class="float-pill fp-2"><i class="fas fa-graduation-cap" style="color:var(--accent);"></i><div><strong>PTUT Lahore</strong><br><span style="color:var(--muted);font-size:11px;">CGPA 3.07 / 4.0</span></div></div>
+          <div class="float-pill fp-3">const stack = ["JS", "PHP", "C++", "SQL"];</div>
         </div>
       </div>
     </section>
 
-    <!-- Continuous Tech Marquee Strip -->
+    <!-- Tech Marquee -->
     <div class="marquee-strip">
       <div class="marquee-track">
         <span><i class="fab fa-html5"></i>HTML5</span>
         <span><i class="fab fa-css3-alt"></i>CSS3 &amp; Grid</span>
-        <span><i class="fab fa-js"></i>JavaScript (ES6+)</span>
+        <span><i class="fab fa-js"></i>JavaScript</span>
+        <span><i class="fas fa-code"></i>C++ &amp; Java</span>
+        <span><i class="fab fa-python"></i>Python</span>
         <span><i class="fab fa-php"></i>PHP Backend</span>
-        <span><i class="fas fa-database"></i>MySQL Databases</span>
-        <span><i class="fab fa-bootstrap"></i>Bootstrap</span>
+        <span><i class="fas fa-database"></i>MySQL</span>
         <span><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
-        <span><i class="fas fa-server"></i>REST APIs</span>
         <span><i class="fab fa-html5"></i>HTML5</span>
         <span><i class="fab fa-css3-alt"></i>CSS3 &amp; Grid</span>
-        <span><i class="fab fa-js"></i>JavaScript (ES6+)</span>
+        <span><i class="fab fa-js"></i>JavaScript</span>
+        <span><i class="fas fa-code"></i>C++ &amp; Java</span>
+        <span><i class="fab fa-python"></i>Python</span>
         <span><i class="fab fa-php"></i>PHP Backend</span>
-        <span><i class="fas fa-database"></i>MySQL Databases</span>
-        <span><i class="fab fa-bootstrap"></i>Bootstrap</span>
+        <span><i class="fas fa-database"></i>MySQL</span>
         <span><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
-        <span><i class="fas fa-server"></i>REST APIs</span>
       </div>
     </div>
 
-    <!-- Services / What I Offer Section -->
-    <section class="page-section" style="border-bottom:1px solid var(--border);">
-      <div class="container">
-        <div class="page-header reveal">
-          <span class="page-kicker">What I Offer</span>
-          <h2 class="page-heading">Core Services</h2>
-        </div>
-        <div class="grid-3">
-          <div class="glass-panel">
-            <i class="fas fa-laptop-code" style="font-size:24px;color:var(--accent);margin-bottom:14px;"></i>
-            <h3 style="font-size:18px;margin-bottom:8px;">Frontend Web Development</h3>
-            <p style="color:var(--muted);font-size:14px;">Responsive, mobile-first websites crafted with semantic HTML5, modern CSS Grid/Flexbox, Bootstrap, and interactive JavaScript.</p>
-          </div>
-          <div class="glass-panel">
-            <i class="fas fa-database" style="font-size:24px;color:var(--accent);margin-bottom:14px;"></i>
-            <h3 style="font-size:18px;margin-bottom:8px;">Backend &amp; Database Systems</h3>
-            <p style="color:var(--muted);font-size:14px;">Dynamic server-side applications with PHP, relational MySQL schemas, CRUD operations, and serverless API endpoints.</p>
-          </div>
-          <div class="glass-panel">
-            <i class="fas fa-plug" style="font-size:24px;color:var(--accent);margin-bottom:14px;"></i>
-            <h3 style="font-size:18px;margin-bottom:8px;">API Integration &amp; Deployment</h3>
-            <p style="color:var(--muted);font-size:14px;">Connecting external REST APIs (weather, forms, webhooks) and deploying fast production sites on Vercel and GitHub Pages.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Projects Preview with Real Screenshot Slots -->
+    <!-- 4 Stats Row + Numbered Services -->
     <section class="page-section">
       <div class="container">
-        <div class="page-header reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
-          <div>
-            <span class="page-kicker">Portfolio</span>
-            <h2 class="page-heading">Recent Work</h2>
-          </div>
-          <a href="projects.html" class="btn-glass" style="padding:9px 18px;">See All 5 Projects &rarr;</a>
+        <div class="stats-grid" style="margin-bottom:76px;">
+          <div class="stat-card"><strong>7+</strong><span>Completed Projects</span></div>
+          <div class="stat-card"><strong>3.07</strong><span>Current CGPA (PTUT)</span></div>
+          <div class="stat-card"><strong>8+</strong><span>Languages &amp; Tools</span></div>
+          <div class="stat-card"><strong>100%</strong><span>Responsive UI</span></div>
         </div>
 
-        <div class="grid-3">
+        <div class="page-header center">
+          <span class="kicker-pill">&lt;/&gt; what I do</span>
+          <h2 class="page-heading">Core <span class="grad-text">Services</span></h2>
+          <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">From frontend UI design to database-backed web apps and software engineering solutions.</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:84px;">
           <div class="glass-panel">
-            <div class="project-thumb" onclick="openProjectModal('HiraShoporaa — E-Commerce Storefront', 'images/shoporaa.png', 'Online shopping storefront with product filtering, responsive grid, and interactive cart logic.', 'https://hiramansha.github.io/HiraShoporaa/', 'https://github.com/hiramansha/HiraShoporaa')">
-              <img src="images/shoporaa.png" alt="HiraShoporaa" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80'" />
-              <span class="thumb-badge">Preview</span>
+            <span class="service-num">01</span>
+            <div class="icon-btn" style="background:var(--accent-soft);color:var(--accent);margin-bottom:16px;"><i class="fas fa-code"></i></div>
+            <h3 style="font-size:17px;margin-bottom:8px;">Web App Development</h3>
+            <p style="color:var(--muted);font-size:13.5px;">Responsive websites and e-commerce stores built with HTML5, CSS3, Bootstrap, and JavaScript.</p>
+          </div>
+          <div class="glass-panel">
+            <span class="service-num">02</span>
+            <div class="icon-btn" style="background:var(--accent-soft);color:var(--accent);margin-bottom:16px;"><i class="fas fa-server"></i></div>
+            <h3 style="font-size:17px;margin-bottom:8px;">Backend &amp; Databases</h3>
+            <p style="color:var(--muted);font-size:13.5px;">Dynamic PHP backends, MySQL relational schemas, REST APIs, and Cloudflare D1 storage.</p>
+          </div>
+          <div class="glass-panel">
+            <span class="service-num">03</span>
+            <div class="icon-btn" style="background:var(--accent-soft);color:var(--accent);margin-bottom:16px;"><i class="fas fa-terminal"></i></div>
+            <h3 style="font-size:17px;margin-bottom:8px;">Software Systems</h3>
+            <p style="color:var(--muted);font-size:13.5px;">Object-oriented desktop and management systems developed in C++, Java, and Python.</p>
+          </div>
+          <div class="glass-panel">
+            <span class="service-num">04</span>
+            <div class="icon-btn" style="background:var(--accent-soft);color:var(--accent);margin-bottom:16px;"><i class="fas fa-pen-nib"></i></div>
+            <h3 style="font-size:17px;margin-bottom:8px;">UI / UX &amp; AI Media</h3>
+            <p style="color:var(--muted);font-size:13.5px;">User-friendly interface design and AI-powered educational content created with Canva &amp; CapCut.</p>
+          </div>
+        </div>
+
+        <!-- Featured Projects -->
+        <div class="page-header center">
+          <span class="kicker-pill">&lt;/&gt; portfolio</span>
+          <h2 class="page-heading">Featured <span class="grad-text">Projects</span></h2>
+          <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">A selection of my web applications, software systems, and API integrations.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:32px;">
+          <div class="glass-panel">
+            <div class="project-thumb" onclick="openProjectModal('Online Gift Store (HiraShoporaa)', 'images/shoporaa.png', 'Web-based online gift store to display and manage products with category filtering, responsive layout, and shopping cart state.', 'https://hiramansha.github.io/HiraShoporaa/', 'https://github.com/hiramansha/HiraShoporaa')">
+              <img src="images/shoporaa.png" alt="Online Gift Store" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80'" />
             </div>
-            <h3 style="font-size:18px;margin-bottom:6px;">HiraShoporaa</h3>
-            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">E-commerce storefront with curated product collections and shopping cart state.</p>
-            <a href="https://hiramansha.github.io/HiraShoporaa/" target="_blank" class="btn-primary-glow" style="padding:7px 14px;font-size:13px;">Live Demo ↗</a>
+            <span class="kicker-pill">WEB DEVELOPMENT</span>
+            <h3 style="font-size:18px;margin-bottom:6px;">Online Gift Store (HiraShoporaa)</h3>
+            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">Web-based online gift store featuring product listings, category browsing, and responsive UI.</p>
+            <div style="margin-bottom:14px;"><span class="tag-pill">HTML5</span><span class="tag-pill">CSS3</span><span class="tag-pill">JavaScript</span></div>
+            <div style="display:flex;gap:12px;font-size:13px;font-weight:600;">
+              <a href="https://github.com/hiramansha/HiraShoporaa" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> Code</a>
+              <a href="https://hiramansha.github.io/HiraShoporaa/" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
           </div>
 
           <div class="glass-panel">
-            <div class="project-thumb" onclick="openProjectModal('Ayto HomeFinder — Real Estate Web App', 'images/homefinder.png', 'Property discovery platform with clean listing cards, search filters, and mobile-first layout.', 'https://ayto-homefinder.vercel.app', 'https://github.com/hiramansha')">
+            <div class="project-thumb" onclick="openProjectModal('Ayto HomeFinder — Real Estate Web App', 'images/homefinder.png', 'Property discovery platform with clean listing cards, search filters, and mobile-first layout deployed on Vercel.', 'https://ayto-homefinder.vercel.app', 'https://github.com/hiramansha')">
               <img src="images/homefinder.png" alt="Ayto HomeFinder" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'" />
-              <span class="thumb-badge">Preview</span>
             </div>
+            <span class="kicker-pill">WEB APP</span>
             <h3 style="font-size:18px;margin-bottom:6px;">Ayto HomeFinder</h3>
-            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">Real estate property discovery app with structured listings and responsive UI.</p>
-            <a href="https://ayto-homefinder.vercel.app" target="_blank" class="btn-primary-glow" style="padding:7px 14px;font-size:13px;">Live Demo ↗</a>
+            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">Modern real estate property finder with clean UI cards and structured search experience.</p>
+            <div style="margin-bottom:14px;"><span class="tag-pill">HTML5</span><span class="tag-pill">CSS3</span><span class="tag-pill">JavaScript</span></div>
+            <div style="display:flex;gap:12px;font-size:13px;font-weight:600;">
+              <a href="https://github.com/hiramansha" target="_blank" style="color:var(--muted);text-decoration:none;"><i class="fab fa-github"></i> Code</a>
+              <a href="https://ayto-homefinder.vercel.app" target="_blank" style="color:var(--accent);text-decoration:none;"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
           </div>
 
           <div class="glass-panel">
-            <div class="project-thumb" onclick="openProjectModal('Real-Time Weather Forecast App', 'images/weatherapp.png', 'Live city weather application powered by REST APIs displaying temperature, humidity, and wind speed.', 'https://hiramansha.github.io/WeatherApp/', 'https://github.com/hiramansha/WeatherApp')">
-              <img src="images/weatherapp.png" alt="Weather App" onerror="this.src='https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80'" />
-              <span class="thumb-badge">Preview</span>
+            <div class="project-thumb" onclick="openProjectModal('Parking Management System', 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80', 'Software system to manage vehicle entry, exit, slot allocation, and database records.', 'projects.html', 'https://github.com/hiramansha')">
+              <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80" alt="Parking Management System" />
             </div>
-            <h3 style="font-size:18px;margin-bottom:6px;">Weather Forecast App</h3>
-            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">Real-time city weather search powered by asynchronous JavaScript &amp; REST API.</p>
-            <a href="https://hiramansha.github.io/WeatherApp/" target="_blank" class="btn-primary-glow" style="padding:7px 14px;font-size:13px;">Live Demo ↗</a>
+            <span class="kicker-pill">SOFTWARE PROJECT</span>
+            <h3 style="font-size:18px;margin-bottom:6px;">Parking Management System</h3>
+            <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">Automated system to manage vehicle entry/exit tracking and database design.</p>
+            <div style="margin-bottom:14px;"><span class="tag-pill">C++</span><span class="tag-pill">Java</span><span class="tag-pill">Python</span></div>
+            <div style="display:flex;gap:12px;font-size:13px;font-weight:600;">
+              <a href="projects.html" style="color:var(--accent);text-decoration:none;"><i class="fas fa-arrow-right"></i> View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:64px;">
+          <a href="projects.html" class="btn-glass">Explore all 7 projects &rarr;</a>
+        </div>
+
+        <!-- Gradient CTA Banner -->
+        <div class="cta-banner">
+          <h2>Have a project or internship role? Let’s connect.</h2>
+          <p>I’m actively seeking Software Engineering internships and web development opportunities in Lahore or remote.</p>
+          <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+            <a href="contact.html" class="btn-glass" style="background:#fff;color:#0f172a;border:none;"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+            <a href="Hira_Mansha_Resume.pdf" download class="btn-glass" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.4);"><i class="fas fa-download"></i> Download CV</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Project Preview Modal -->
+  <!-- Modal -->
   <div class="modal-backdrop" id="projectModal" onclick="if(event.target===this) closeProjectModal()">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -188,18 +208,63 @@
       <img id="modalImg" src="" alt="Project Preview" />
       <p id="modalDesc" style="color:var(--muted);font-size:14.5px;margin-bottom:18px;"></p>
       <div style="display:flex;gap:12px;">
-        <a id="modalLive" href="#" target="_blank" class="btn-primary-glow">Open Live Site ↗</a>
+        <a id="modalLive" href="#" target="_blank" class="btn-primary-glow">Open Project ↗</a>
         <a id="modalCode" href="#" target="_blank" class="btn-glass">View Source Code</a>
       </div>
     </div>
   </div>
 
-  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
-
+  <!-- Full 4-Column Footer -->
   <footer>
-    <div class="container footer-row">
-      <span>© 2026 <strong>Hira Mansha</strong> — Full-Stack Web Developer</span>
-      <span>Lahore, Pakistan • hiramansha527@gmail.com</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom:12px;"><span class="logo-mark">HM</span> Hira<span>.dev</span></a>
+          <p style="font-size:13.5px;margin-bottom:14px;">Software Engineering student at PTUT Lahore &amp; Full-Stack Web Developer building fast, scalable, and responsive digital solutions.</p>
+          <div class="social-row">
+            <a href="https://github.com/hiramansha" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/Hira-mansha" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:hiramansha527@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/923055767049" target="_blank" class="social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="about.html">Web App Development</a></li>
+            <li><a href="about.html">API &amp; Backend Systems</a></li>
+            <li><a href="about.html">Database &amp; Cloud</a></li>
+            <li><a href="about.html">UI / UX &amp; AI Media</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hiramansha527@gmail.com"><i class="fas fa-envelope"></i> hiramansha527@gmail.com</a></li>
+            <li><a href="tel:+923055767049"><i class="fas fa-phone"></i> +92 305 5767049</a></li>
+            <li><i class="fas fa-map-marker-alt"></i> Johar Town, Lahore</li>
+            <li><a href="Hira_Mansha_Resume.pdf" download><i class="fas fa-download"></i> Download CV</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hira Mansha. All rights reserved.</span>
+        <span>Built with HTML, CSS, JS &amp; Cloudflare D1 ♥</span>
+      </div>
     </div>
   </footer>
 
